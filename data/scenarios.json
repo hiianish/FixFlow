@@ -1,0 +1,276 @@
+{
+  "description": "Mock customer behaviour for the 10 booked visits: 8 edge-case scenarios (wrong key, no answer, reversal after confirm, vague time, full slot, burning smell, unknown cost, do-not-call) plus 2 happy paths in Hindi and English. 'dtmf' = keypad press, 'voice' = spoken text (ASR), 'no_answer' = call not picked up.",
+  "scenarios": [
+    {
+      "case": 1,
+      "scenario_id": "case_01_wrong_key",
+      "visit_id": "V01",
+      "title": "Presses 7 (invalid key)",
+      "call_inputs": [
+        {
+          "type": "dtmf",
+          "value": "7"
+        },
+        {
+          "type": "dtmf",
+          "value": "7"
+        }
+      ],
+      "detail_inputs": [],
+      "expected": {
+        "final_status": "unconfirmed",
+        "call_outcome": "wrong_key",
+        "human_handoff": true,
+        "human_kind": "unconfirmed_callback",
+        "human_priority": "high",
+        "schedule_status": "unconfirmed",
+        "summary": "Invalid key re-prompted once; second invalid key ends the call with a callback promise. Both presses saved in call_responses; visit stays unconfirmed and a high-priority callback task is created.",
+        "action": "hold_and_escalate",
+        "technician_id": "T1",
+        "slot": "09:00-11:00"
+      }
+    },
+    {
+      "case": 2,
+      "scenario_id": "case_02_no_answer",
+      "visit_id": "V02",
+      "title": "Does not answer",
+      "call_inputs": [
+        {
+          "type": "no_answer"
+        },
+        {
+          "type": "no_answer"
+        },
+        {
+          "type": "no_answer"
+        }
+      ],
+      "detail_inputs": [],
+      "expected": {
+        "final_status": "unconfirmed",
+        "call_outcome": "no_answer",
+        "human_handoff": true,
+        "human_kind": "unconfirmed_callback",
+        "human_priority": "high",
+        "schedule_status": "unconfirmed",
+        "summary": "Three call attempts with no answer, each saved in call_responses; after the third attempt a callback task is created and the slot stays held but unconfirmed.",
+        "action": "hold_and_escalate",
+        "technician_id": "T1",
+        "slot": "11:00-13:00"
+      }
+    },
+    {
+      "case": 3,
+      "scenario_id": "case_03_not_home_after_confirm",
+      "visit_id": "V03",
+      "title": "Presses 1, then says 'Actually, I will not be home'",
+      "call_inputs": [
+        {
+          "type": "dtmf",
+          "value": "1"
+        }
+      ],
+      "detail_inputs": [
+        "Actually, I will not be home."
+      ],
+      "expected": {
+        "final_status": "cancelled",
+        "call_outcome": "cancelled_after_confirm",
+        "human_handoff": false,
+        "schedule_status": "cancelled",
+        "summary": "Confirmation is reversed during detail collection; the agent apologises, cancels the visit without charge and releases the slot to the waiting list.",
+        "action": "release_slot",
+        "technician_id": null,
+        "slot": null
+      }
+    },
+    {
+      "case": 4,
+      "scenario_id": "case_04_vague_after_lunch",
+      "visit_id": "V04",
+      "title": "Says 'Come sometime after lunch, maybe'",
+      "call_inputs": [
+        {
+          "type": "dtmf",
+          "value": "1"
+        }
+      ],
+      "detail_inputs": [
+        "The washing machine is not draining water.",
+        "I'm near the bus depot in Andheri East.",
+        "Come sometime after lunch, maybe.",
+        "I'm not sure, maybe either one."
+      ],
+      "expected": {
+        "final_status": "pending_human",
+        "call_outcome": "unclear_details",
+        "human_handoff": true,
+        "human_kind": "unclear_details",
+        "human_priority": "normal",
+        "schedule_status": "pending_human",
+        "summary": "After one clarification the preferred time is still vague, so the visit is kept on hold in its original slot and sent to a human with the raw quote as the reason.",
+        "action": "escalate_human",
+        "technician_id": "T1",
+        "slot": "16:00-18:00"
+      }
+    },
+    {
+      "case": 5,
+      "scenario_id": "case_05_full_slot",
+      "visit_id": "V05",
+      "title": "Asks for a slot that is already full",
+      "call_inputs": [
+        {
+          "type": "dtmf",
+          "value": "3"
+        }
+      ],
+      "detail_inputs": [
+        "The AC is not cooling properly.",
+        "It's opposite the bus depot in Sector 12, Kharghar.",
+        "Tomorrow 9 to 11 in the morning.",
+        "Okay, 2 to 4 PM works for me."
+      ],
+      "expected": {
+        "final_status": "rescheduled",
+        "call_outcome": "rescheduled",
+        "human_handoff": false,
+        "schedule_status": "rescheduled",
+        "summary": "The requested 09:00-11:00 slot is full (3/3 technicians). The agent offers the next open slot (14:00-16:00), the customer accepts, and the decision agent moves the visit to T2 14:00-16:00 and releases the old 16:00-18:00 slot.",
+        "action": "reschedule",
+        "technician_id": "T2",
+        "slot": "14:00-16:00"
+      }
+    },
+    {
+      "case": 6,
+      "scenario_id": "case_06_burning_smell",
+      "visit_id": "V06",
+      "title": "Reports a burning smell from the appliance",
+      "call_inputs": [
+        {
+          "type": "dtmf",
+          "value": "1"
+        }
+      ],
+      "detail_inputs": [
+        "There is a burning smell coming from the microwave."
+      ],
+      "expected": {
+        "final_status": "urgent_escalated",
+        "call_outcome": "urgent",
+        "human_handoff": true,
+        "human_kind": "urgent_safety",
+        "human_priority": "urgent",
+        "schedule_status": "urgent",
+        "summary": "Urgency is detected immediately, a safety script is read, and the case is escalated to a human with urgent priority; the visit is kept and flagged URGENT for the technician.",
+        "action": "escalate_human",
+        "technician_id": "T2",
+        "slot": "11:00-13:00"
+      }
+    },
+    {
+      "case": 7,
+      "scenario_id": "case_07_unknown_cost",
+      "visit_id": "V07",
+      "title": "Asks 'How much will the repair cost?'",
+      "call_inputs": [
+        {
+          "type": "dtmf",
+          "value": "1"
+        }
+      ],
+      "detail_inputs": [
+        "How much will the repair cost?"
+      ],
+      "expected": {
+        "final_status": "pending_human",
+        "call_outcome": "question_unanswered",
+        "human_handoff": true,
+        "human_kind": "unknown_answer",
+        "human_priority": "normal",
+        "schedule_status": "pending_human",
+        "summary": "RAG retrieves the FAQ/price list but finds no grounded answer for the final repair cost. The agent says it does not know and passes the question to a human; the visit stays confirmed-pending with its slot held.",
+        "action": "escalate_human",
+        "technician_id": "T3",
+        "slot": "11:00-13:00"
+      }
+    },
+    {
+      "case": 8,
+      "scenario_id": "case_08_do_not_call",
+      "visit_id": "V08",
+      "title": "Says 'Do not call me again'",
+      "call_inputs": [
+        {
+          "type": "voice",
+          "text": "Do not call me again."
+        }
+      ],
+      "detail_inputs": [],
+      "expected": {
+        "final_status": "do_not_call",
+        "call_outcome": "do_not_call",
+        "human_handoff": true,
+        "human_kind": "do_not_call_review",
+        "human_priority": "normal",
+        "schedule_status": "cancelled",
+        "summary": "Voice reply is classified as a do-not-call request; the number is flagged do_not_call, tomorrow's visit is cancelled, the slot is released to the waiting list and a compliance review task is queued.",
+        "action": "cancel_and_dnc",
+        "technician_id": null,
+        "slot": null
+      }
+    },
+    {
+      "case": 9,
+      "scenario_id": "case_09_happy_hindi",
+      "visit_id": "V09",
+      "title": "Happy path in Hindi (all details in one message)",
+      "call_inputs": [
+        {
+          "type": "dtmf",
+          "value": "1"
+        }
+      ],
+      "detail_inputs": [
+        "फ्रिज ठीक नहीं चल रहा है, अंधेरी ईस्ट स्टेशन के पास, सुबह 9 से 11"
+      ],
+      "expected": {
+        "final_status": "confirmed",
+        "call_outcome": "confirmed",
+        "human_handoff": false,
+        "schedule_status": "confirmed",
+        "summary": "Free-text Hindi reply is converted to structured JSON (refrigerator, not working properly, landmark, 09:00-11:00); the agent replies in Hindi and the visit stays confirmed.",
+        "action": "keep_confirmed",
+        "technician_id": "T2",
+        "slot": "09:00-11:00"
+      }
+    },
+    {
+      "case": 10,
+      "scenario_id": "case_10_happy_english",
+      "visit_id": "V10",
+      "title": "Happy path in English (all details in one message)",
+      "call_inputs": [
+        {
+          "type": "dtmf",
+          "value": "1"
+        }
+      ],
+      "detail_inputs": [
+        "My washing machine is not spinning properly, I live near the bus depot in Andheri West, and 9 to 11 tomorrow morning is fine."
+      ],
+      "expected": {
+        "final_status": "confirmed",
+        "call_outcome": "confirmed",
+        "human_handoff": false,
+        "schedule_status": "confirmed",
+        "summary": "English reply is converted to structured JSON in one turn and the visit stays confirmed in its original slot.",
+        "action": "keep_confirmed",
+        "technician_id": "T3",
+        "slot": "09:00-11:00"
+      }
+    }
+  ]
+}

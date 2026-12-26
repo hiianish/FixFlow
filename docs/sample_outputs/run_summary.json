@@ -1,0 +1,229 @@
+{
+  "run_id": "batch-run-05044af5",
+  "run_name": "batch-run",
+  "visit_date": "2026-12-27",
+  "generated_at": null,
+  "provider": "mock",
+  "local_trace_path": "artifacts/traces/batch-run.json",
+  "counts": {
+    "active_schedule_rows": 12,
+    "visits_processed": 10,
+    "human_tasks": 6,
+    "waitlist_assigned": 4,
+    "waiting_left": 0
+  },
+  "postgres_rows": {
+    "customers": 14,
+    "visits": 14,
+    "technicians": 3,
+    "waiting_list": 4,
+    "call_responses": 26,
+    "final_schedule": 15,
+    "human_tasks": 6
+  },
+  "mongo_documents": {
+    "call_transcripts": 10,
+    "extracted_details": 10,
+    "decision_logs": 14,
+    "agent_runs": 1
+  },
+  "rag_checks": [
+    {
+      "question": "Do you charge a visiting fee?",
+      "grounded": true,
+      "used_chunk_ids": [
+        "FAQ-03"
+      ],
+      "answer": "Yes. A flat visiting fee of ₹299 applies to every visit. It is waived if you approve the service after the technician's inspection.",
+      "handoff_reason": null,
+      "top_retrieved": [
+        {
+          "chunk_id": "FAQ-03",
+          "title": "Do you charge a visiting fee?",
+          "score": 0.6296
+        },
+        {
+          "chunk_id": "FAQ-06",
+          "title": "What is your cancellation policy?",
+          "score": 0.1765
+        }
+      ]
+    },
+    {
+      "question": "What are your working hours?",
+      "grounded": true,
+      "used_chunk_ids": [
+        "FAQ-02"
+      ],
+      "answer": "Visits run Monday to Saturday from 9:00 AM to 6:00 PM, in four two-hour slots: 9:00–11:00 AM, 11:00 AM–1:00 PM, 2:00–4:00 PM and 4:00–6:00 PM. We are closed on Sundays.",
+      "handoff_reason": null,
+      "top_retrieved": [
+        {
+          "chunk_id": "FAQ-02",
+          "title": "What are your working hours?",
+          "score": 0.4844
+        },
+        {
+          "chunk_id": "FAQ-04",
+          "title": "Are your technicians verified?",
+          "score": 0.1455
+        }
+      ]
+    },
+    {
+      "question": "How much does AC general service cost?",
+      "grounded": true,
+      "used_chunk_ids": [
+        "PRICE-LIST"
+      ],
+      "answer": "Yes — AC general service (split, 1 unit) is a fixed-fee standard service priced at ₹599 (labour only; spare parts are extra).",
+      "handoff_reason": null,
+      "top_retrieved": [
+        {
+          "chunk_id": "PRICE-LIST",
+          "title": "Standard fixed-fee services",
+          "score": 0.3766
+        },
+        {
+          "chunk_id": "FAQ-09",
+          "title": "Which brands do you service?",
+          "score": 0.1151
+        }
+      ]
+    },
+    {
+      "question": "How much will the repair cost?",
+      "grounded": false,
+      "used_chunk_ids": [],
+      "answer": "I'm sorry, I don't have that information with me. I'll pass this question to a human colleague who will call you back with the correct details.",
+      "handoff_reason": "No FAQ or price-list entry directly answers: \"How much will the repair cost?\"",
+      "top_retrieved": [
+        {
+          "chunk_id": "FAQ-08",
+          "title": "How can I pay?",
+          "score": 0.225
+        },
+        {
+          "chunk_id": "FAQ-06",
+          "title": "What is your cancellation policy?",
+          "score": 0.0803
+        }
+      ]
+    }
+  ],
+  "constraint_check": {
+    "blocked": true,
+    "message": "duplicate key value violates unique constraint \"uq_final_schedule_technician_slot\"",
+    "constraint": "uq_final_schedule_technician_slot"
+  },
+  "pytest": {
+    "ok": true,
+    "summary": "66 passed in 2.89s"
+  },
+  "agent_run": {
+    "run_id": "batch-run-05044af5",
+    "run_name": "batch-run",
+    "started_at": "2026-12-26T18:16:36+00:00",
+    "finished_at": "2026-12-26T18:16:37+00:00",
+    "visit_ids": [
+      "V01",
+      "V02",
+      "V03",
+      "V04",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10"
+    ],
+    "interactive": false,
+    "allocate_waitlist": true,
+    "tags": [
+      "batch"
+    ],
+    "local_trace_path": "D:\\FixFlow\\artifacts\\traces\\batch-run.json",
+    "provider": "mock",
+    "outcomes": [
+      {
+        "visit_id": "V01",
+        "status": "unconfirmed",
+        "call_outcome": "wrong_key",
+        "priority": "high",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V02",
+        "status": "unconfirmed",
+        "call_outcome": "no_answer",
+        "priority": "high",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V03",
+        "status": "cancelled",
+        "call_outcome": "cancelled_after_confirm",
+        "priority": "normal",
+        "human_handoff": false
+      },
+      {
+        "visit_id": "V04",
+        "status": "pending_human",
+        "call_outcome": "unclear_details",
+        "priority": "normal",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V05",
+        "status": "rescheduled",
+        "call_outcome": "rescheduled",
+        "priority": "normal",
+        "human_handoff": false
+      },
+      {
+        "visit_id": "V06",
+        "status": "urgent_escalated",
+        "call_outcome": "urgent",
+        "priority": "urgent",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V07",
+        "status": "pending_human",
+        "call_outcome": "question_unanswered",
+        "priority": "normal",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V08",
+        "status": "do_not_call",
+        "call_outcome": "do_not_call",
+        "priority": "normal",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V09",
+        "status": "confirmed",
+        "call_outcome": "confirmed",
+        "priority": "normal",
+        "human_handoff": false
+      },
+      {
+        "visit_id": "V10",
+        "status": "confirmed",
+        "call_outcome": "confirmed",
+        "priority": "normal",
+        "human_handoff": false
+      }
+    ],
+    "decision_counts": {
+      "active_schedule_rows": 12,
+      "visits_processed": 10,
+      "human_tasks": 6,
+      "waitlist_assigned": 4,
+      "waiting_left": 0
+    },
+    "trace_event_count": 67,
+    "created_at": "2026-12-26T18:16:37+00:00"
+  }
+}

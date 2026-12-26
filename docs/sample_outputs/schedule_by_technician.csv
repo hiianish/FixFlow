@@ -1,0 +1,13 @@
+﻿technician_id,technician,slot,visit_id,customer,appliance_type,schedule_status,priority,call_outcome
+T1,Suresh Yadav,09:00-11:00,V01,Ramesh Iyer,washing_machine,unconfirmed,high,wrong_key
+T1,Suresh Yadav,11:00-13:00,V02,Sunita Sharma,refrigerator,unconfirmed,high,no_answer
+T1,Suresh Yadav,14:00-16:00,V11,Farah Khan,washing_machine,waitlist_scheduled,normal,waitlist_assigned
+T1,Suresh Yadav,16:00-18:00,V04,Vikram Patil,washing_machine,pending_human,normal,unclear_details
+T2,Anita Rao,09:00-11:00,V09,Sanjay Gupta,refrigerator,confirmed,normal,confirmed
+T2,Anita Rao,11:00-13:00,V06,Imran Shaikh,microwave,urgent,urgent,urgent
+T2,Anita Rao,14:00-16:00,V05,Neha Kulkarni,air_conditioner,rescheduled,normal,rescheduled
+T2,Anita Rao,16:00-18:00,V13,Meera Joshi,microwave,waitlist_scheduled,normal,waitlist_assigned
+T3,Joseph D'Souza,09:00-11:00,V10,Emily D'Souza,washing_machine,confirmed,normal,confirmed
+T3,Joseph D'Souza,11:00-13:00,V07,Priya Nair,refrigerator,pending_human,normal,question_unanswered
+T3,Joseph D'Souza,14:00-16:00,V12,Rohit Verma,air_conditioner,waitlist_scheduled,normal,waitlist_assigned
+T3,Joseph D'Souza,16:00-18:00,V14,Abdul Rahman,refrigerator,waitlist_scheduled,normal,waitlist_assigned

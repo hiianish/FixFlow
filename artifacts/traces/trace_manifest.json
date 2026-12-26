@@ -1,0 +1,125 @@
+{
+  "note": "Canonical traces generated in deterministic mock LLM mode on a freshly seeded database.",
+  "langsmith": {
+    "enabled": false,
+    "project": "fixflow-voice-agent",
+    "endpoint": "https://api.smith.langchain.com"
+  },
+  "successful_trace": {
+    "run_id": "successful-call-C10-confirmed-eaf30673",
+    "run_name": "successful-call-C10-confirmed",
+    "trace_file": "artifacts/traces/successful-call-C10-confirmed.json",
+    "events": 6,
+    "outcome": {
+      "visit_id": "V10",
+      "customer": "Emily D'Souza",
+      "status": "confirmed",
+      "call_outcome": "confirmed",
+      "human_handoff": false,
+      "human_kind": null,
+      "decision_action": "keep_confirmed",
+      "reason": "Confirmed with complete details in English — visit kept with T3 in 9:00–11:00 AM."
+    }
+  },
+  "failed_trace": {
+    "run_id": "failed-call-C01-wrong-key-d03b9dcf",
+    "run_name": "failed-call-C01-wrong-key",
+    "trace_file": "artifacts/traces/failed-call-C01-wrong-key.json",
+    "events": 7,
+    "outcome": {
+      "visit_id": "V01",
+      "customer": "Ramesh Iyer",
+      "status": "unconfirmed",
+      "call_outcome": "wrong_key",
+      "human_handoff": true,
+      "human_kind": "unconfirmed_callback",
+      "decision_action": "hold_and_escalate",
+      "reason": "Invalid menu response on 2 attempts (customer pressed 7 both times) — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 9:00–11:00 AM is held until 8:00 PM."
+    }
+  },
+  "batch_run": {
+    "run_id": "batch-run-ce524710",
+    "run_name": "batch-run",
+    "trace_file": "artifacts/traces/batch-run.json",
+    "events": 67,
+    "counts": {
+      "active_schedule_rows": 12,
+      "visits_processed": 10,
+      "human_tasks": 6,
+      "waitlist_assigned": 4,
+      "waiting_left": 0
+    },
+    "outcomes": [
+      {
+        "visit_id": "V01",
+        "customer": "Ramesh Iyer",
+        "status": "unconfirmed",
+        "call_outcome": "wrong_key",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V02",
+        "customer": "Sunita Sharma",
+        "status": "unconfirmed",
+        "call_outcome": "no_answer",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V03",
+        "customer": "Aarti Deshmukh",
+        "status": "cancelled",
+        "call_outcome": "cancelled_after_confirm",
+        "human_handoff": false
+      },
+      {
+        "visit_id": "V04",
+        "customer": "Vikram Patil",
+        "status": "pending_human",
+        "call_outcome": "unclear_details",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V05",
+        "customer": "Neha Kulkarni",
+        "status": "rescheduled",
+        "call_outcome": "rescheduled",
+        "human_handoff": false
+      },
+      {
+        "visit_id": "V06",
+        "customer": "Imran Shaikh",
+        "status": "urgent_escalated",
+        "call_outcome": "urgent",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V07",
+        "customer": "Priya Nair",
+        "status": "pending_human",
+        "call_outcome": "question_unanswered",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V08",
+        "customer": "Karan Mehta",
+        "status": "do_not_call",
+        "call_outcome": "do_not_call",
+        "human_handoff": true
+      },
+      {
+        "visit_id": "V09",
+        "customer": "Sanjay Gupta",
+        "status": "confirmed",
+        "call_outcome": "confirmed",
+        "human_handoff": false
+      },
+      {
+        "visit_id": "V10",
+        "customer": "Emily D'Souza",
+        "status": "confirmed",
+        "call_outcome": "confirmed",
+        "human_handoff": false
+      }
+    ]
+  }
+}

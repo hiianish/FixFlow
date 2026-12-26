@@ -1,0 +1,575 @@
+{
+  "id": "failed-call-C01-wrong-key-d03b9dcf",
+  "name": "failed-call-C01-wrong-key",
+  "run_type": "chain",
+  "start_time": "2026-12-26T18:20:16.195+00:00",
+  "end_time": "2026-12-26T18:20:16.239+00:00",
+  "tags": [
+    "fixflow-voice-agent",
+    "outcome:failed",
+    "case:1",
+    "handoff:unconfirmed_callback"
+  ],
+  "extra": {
+    "metadata": {
+      "run_id": "failed-call-C01-wrong-key-d03b9dcf",
+      "run_name": "failed-call-C01-wrong-key",
+      "provider": "mock",
+      "langsmith_cloud_tracing": false,
+      "started_at": "2026-12-26T18:20:16+00:00"
+    }
+  },
+  "inputs": {
+    "visit_ids": [
+      "V01"
+    ],
+    "interactive": false,
+    "allocate_waitlist": false,
+    "scripts": {
+      "V01": {
+        "call_inputs": [
+          {
+            "type": "dtmf",
+            "value": "7"
+          },
+          {
+            "type": "dtmf",
+            "value": "7"
+          }
+        ],
+        "detail_inputs": []
+      }
+    }
+  },
+  "outputs": {
+    "counts": {
+      "active_schedule_rows": 10,
+      "visits_processed": 1,
+      "human_tasks": 1,
+      "waitlist_assigned": 0,
+      "waiting_left": 0
+    },
+    "outcomes": [
+      {
+        "visit_id": "V01",
+        "status": "unconfirmed",
+        "call_outcome": "wrong_key",
+        "human_handoff": true,
+        "reason": "Invalid menu response on 2 attempts (customer pressed 7 both times) — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 9:00–11:00 AM is held until 8:00 PM."
+      }
+    ]
+  },
+  "child_runs": [
+    {
+      "name": "load_next_visit",
+      "run_type": "chain",
+      "tags": [
+        "node:load_next_visit",
+        "visit:V01"
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "node": "load_next_visit",
+          "step": "load_visit",
+          "visit_id": "V01",
+          "started_at": "2026-12-26T18:20:16.195+00:00",
+          "duration_ms": 0.0,
+          "inputs": {
+            "visit_id": "V01"
+          },
+          "outputs": {
+            "customer": "Ramesh Iyer",
+            "slot": "09:00-11:00",
+            "technician_id": "T1",
+            "status": "scheduled",
+            "do_not_call": false,
+            "queued_after": 0
+          },
+          "prompt": null,
+          "provider": "postgres",
+          "status": "ok",
+          "tags": [],
+          "error": null
+        }
+      ],
+      "outputs": {
+        "customer": "Ramesh Iyer",
+        "slot": "09:00-11:00",
+        "technician_id": "T1",
+        "status": "scheduled",
+        "do_not_call": false,
+        "queued_after": 0
+      }
+    },
+    {
+      "name": "calling_agent",
+      "run_type": "chain",
+      "tags": [
+        "node:calling_agent",
+        "visit:V01"
+      ],
+      "events": [
+        {
+          "sequence": 2,
+          "node": "calling_agent",
+          "step": "menu_dtmf",
+          "visit_id": "V01",
+          "started_at": "2026-12-26T18:20:16.196+00:00",
+          "duration_ms": 0.02,
+          "inputs": {
+            "attempt": 1,
+            "channel": "dtmf",
+            "dtmf_key": "7"
+          },
+          "outputs": {
+            "attempt": 1,
+            "detected_intent": "wrong_key",
+            "menu_outcome": "wrong_key_retry",
+            "agent_reply": "Sorry, I didn't get that. Please press 1 to confirm tomorrow's visit, 2 to cancel, or 3 to reschedule.",
+            "next_route": "calling_agent",
+            "human_handoff": false
+          },
+          "prompt": null,
+          "provider": "dtmf-parser",
+          "status": "ok",
+          "tags": [],
+          "error": null
+        },
+        {
+          "sequence": 3,
+          "node": "calling_agent",
+          "step": "menu_dtmf",
+          "visit_id": "V01",
+          "started_at": "2026-12-26T18:20:16.197+00:00",
+          "duration_ms": 0.02,
+          "inputs": {
+            "attempt": 2,
+            "channel": "dtmf",
+            "dtmf_key": "7"
+          },
+          "outputs": {
+            "attempt": 2,
+            "detected_intent": "wrong_key",
+            "menu_outcome": "wrong_key",
+            "agent_reply": "Sorry, I still didn't get a valid option. I'll have a colleague call you back to confirm your visit. Thank you.",
+            "next_route": "human_handoff",
+            "human_handoff": true
+          },
+          "prompt": null,
+          "provider": "dtmf-parser",
+          "status": "ok",
+          "tags": [],
+          "error": null
+        }
+      ],
+      "outputs": {
+        "attempt": 2,
+        "detected_intent": "wrong_key",
+        "menu_outcome": "wrong_key",
+        "agent_reply": "Sorry, I still didn't get a valid option. I'll have a colleague call you back to confirm your visit. Thank you.",
+        "next_route": "human_handoff",
+        "human_handoff": true
+      }
+    },
+    {
+      "name": "human_handoff",
+      "run_type": "chain",
+      "tags": [
+        "node:human_handoff",
+        "visit:V01"
+      ],
+      "events": [
+        {
+          "sequence": 4,
+          "node": "human_handoff",
+          "step": "handoff",
+          "visit_id": "V01",
+          "started_at": "2026-12-26T18:20:16.198+00:00",
+          "duration_ms": 0.0,
+          "inputs": {
+            "outcome_status": "unconfirmed",
+            "call_outcome": "wrong_key"
+          },
+          "outputs": {
+            "handoff": {
+              "kind": "unconfirmed_callback",
+              "priority": "high",
+              "reason": "Invalid menu response on 2 attempts (customer pressed 7 both times) — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 9:00–11:00 AM is held until 8:00 PM.",
+              "customer_message": null
+            }
+          },
+          "prompt": null,
+          "provider": "policy",
+          "status": "ok",
+          "tags": [],
+          "error": null
+        }
+      ],
+      "outputs": {
+        "handoff": {
+          "kind": "unconfirmed_callback",
+          "priority": "high",
+          "reason": "Invalid menu response on 2 attempts (customer pressed 7 both times) — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 9:00–11:00 AM is held until 8:00 PM.",
+          "customer_message": null
+        }
+      }
+    },
+    {
+      "name": "finalize_visit",
+      "run_type": "chain",
+      "tags": [
+        "node:finalize_visit",
+        "visit:V01"
+      ],
+      "events": [
+        {
+          "sequence": 5,
+          "node": "finalize_visit",
+          "step": "persist_visit",
+          "visit_id": "V01",
+          "started_at": "2026-12-26T18:20:16.216+00:00",
+          "duration_ms": 16.31,
+          "inputs": {
+            "status": "unconfirmed",
+            "call_outcome": "wrong_key"
+          },
+          "outputs": {
+            "visit_status": "unconfirmed",
+            "call_outcome": "wrong_key",
+            "human_handoff": true,
+            "handoff_kind": "unconfirmed_callback",
+            "call_responses_saved": 2,
+            "transcript_turns": 5,
+            "extracted": {
+              "appliance": null,
+              "problem": null,
+              "landmark": null,
+              "preferred_slot": null,
+              "language": null
+            },
+            "postgres": "visits + call_responses updated",
+            "mongodb": "call_transcripts + extracted_details inserted"
+          },
+          "prompt": null,
+          "provider": "postgres+mongodb",
+          "status": "ok",
+          "tags": [],
+          "error": null
+        }
+      ],
+      "outputs": {
+        "visit_status": "unconfirmed",
+        "call_outcome": "wrong_key",
+        "human_handoff": true,
+        "handoff_kind": "unconfirmed_callback",
+        "call_responses_saved": 2,
+        "transcript_turns": 5,
+        "extracted": {
+          "appliance": null,
+          "problem": null,
+          "landmark": null,
+          "preferred_slot": null,
+          "language": null
+        },
+        "postgres": "visits + call_responses updated",
+        "mongodb": "call_transcripts + extracted_details inserted"
+      }
+    },
+    {
+      "name": "decision_agent",
+      "run_type": "chain",
+      "tags": [
+        "node:decision_agent",
+        "visit:V01"
+      ],
+      "events": [
+        {
+          "sequence": 6,
+          "node": "decision_agent",
+          "step": "decision",
+          "visit_id": "V01",
+          "started_at": "2026-12-26T18:20:16.236+00:00",
+          "duration_ms": 0.0,
+          "inputs": {
+            "call_outcome": "wrong_key",
+            "final_status": "unconfirmed"
+          },
+          "outputs": {
+            "action": "hold_and_escalate",
+            "technician_id": "T1",
+            "slot": "09:00-11:00",
+            "human_handoff": true,
+            "reason": "Invalid menu response on 2 attempts (customer pressed 7 both times) — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 9:00–11:00 AM is held until 8:00 PM."
+          },
+          "prompt": null,
+          "provider": "policy-rules",
+          "status": "ok",
+          "tags": [],
+          "error": null
+        }
+      ],
+      "outputs": {
+        "action": "hold_and_escalate",
+        "technician_id": "T1",
+        "slot": "09:00-11:00",
+        "human_handoff": true,
+        "reason": "Invalid menu response on 2 attempts (customer pressed 7 both times) — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 9:00–11:00 AM is held until 8:00 PM."
+      }
+    },
+    {
+      "name": "decision_agent",
+      "run_type": "chain",
+      "tags": [
+        "node:decision_agent"
+      ],
+      "events": [
+        {
+          "sequence": 7,
+          "node": "decision_agent",
+          "step": "schedule_built",
+          "visit_id": null,
+          "started_at": "2026-12-26T18:20:16.236+00:00",
+          "duration_ms": 19.75,
+          "inputs": {
+            "outcomes": 1,
+            "waitlist_enabled": false
+          },
+          "outputs": {
+            "counts": {
+              "active_schedule_rows": 10,
+              "visits_processed": 1,
+              "human_tasks": 1,
+              "waitlist_assigned": 0,
+              "waiting_left": 0
+            },
+            "open_slots": [
+              {
+                "slot": "14:00-16:00",
+                "technician_id": "T3"
+              },
+              {
+                "slot": "16:00-18:00",
+                "technician_id": "T3"
+              }
+            ]
+          },
+          "prompt": null,
+          "provider": "policy-rules",
+          "status": "ok",
+          "tags": [],
+          "error": null
+        }
+      ],
+      "outputs": {
+        "counts": {
+          "active_schedule_rows": 10,
+          "visits_processed": 1,
+          "human_tasks": 1,
+          "waitlist_assigned": 0,
+          "waiting_left": 0
+        },
+        "open_slots": [
+          {
+            "slot": "14:00-16:00",
+            "technician_id": "T3"
+          },
+          {
+            "slot": "16:00-18:00",
+            "technician_id": "T3"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "node": "load_next_visit",
+      "step": "load_visit",
+      "visit_id": "V01",
+      "started_at": "2026-12-26T18:20:16.195+00:00",
+      "duration_ms": 0.0,
+      "inputs": {
+        "visit_id": "V01"
+      },
+      "outputs": {
+        "customer": "Ramesh Iyer",
+        "slot": "09:00-11:00",
+        "technician_id": "T1",
+        "status": "scheduled",
+        "do_not_call": false,
+        "queued_after": 0
+      },
+      "prompt": null,
+      "provider": "postgres",
+      "status": "ok",
+      "tags": [],
+      "error": null
+    },
+    {
+      "node": "calling_agent",
+      "step": "menu_dtmf",
+      "visit_id": "V01",
+      "started_at": "2026-12-26T18:20:16.196+00:00",
+      "duration_ms": 0.02,
+      "inputs": {
+        "attempt": 1,
+        "channel": "dtmf",
+        "dtmf_key": "7"
+      },
+      "outputs": {
+        "attempt": 1,
+        "detected_intent": "wrong_key",
+        "menu_outcome": "wrong_key_retry",
+        "agent_reply": "Sorry, I didn't get that. Please press 1 to confirm tomorrow's visit, 2 to cancel, or 3 to reschedule.",
+        "next_route": "calling_agent",
+        "human_handoff": false
+      },
+      "prompt": null,
+      "provider": "dtmf-parser",
+      "status": "ok",
+      "tags": [],
+      "error": null
+    },
+    {
+      "node": "calling_agent",
+      "step": "menu_dtmf",
+      "visit_id": "V01",
+      "started_at": "2026-12-26T18:20:16.197+00:00",
+      "duration_ms": 0.02,
+      "inputs": {
+        "attempt": 2,
+        "channel": "dtmf",
+        "dtmf_key": "7"
+      },
+      "outputs": {
+        "attempt": 2,
+        "detected_intent": "wrong_key",
+        "menu_outcome": "wrong_key",
+        "agent_reply": "Sorry, I still didn't get a valid option. I'll have a colleague call you back to confirm your visit. Thank you.",
+        "next_route": "human_handoff",
+        "human_handoff": true
+      },
+      "prompt": null,
+      "provider": "dtmf-parser",
+      "status": "ok",
+      "tags": [],
+      "error": null
+    },
+    {
+      "node": "human_handoff",
+      "step": "handoff",
+      "visit_id": "V01",
+      "started_at": "2026-12-26T18:20:16.198+00:00",
+      "duration_ms": 0.0,
+      "inputs": {
+        "outcome_status": "unconfirmed",
+        "call_outcome": "wrong_key"
+      },
+      "outputs": {
+        "handoff": {
+          "kind": "unconfirmed_callback",
+          "priority": "high",
+          "reason": "Invalid menu response on 2 attempts (customer pressed 7 both times) — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 9:00–11:00 AM is held until 8:00 PM.",
+          "customer_message": null
+        }
+      },
+      "prompt": null,
+      "provider": "policy",
+      "status": "ok",
+      "tags": [],
+      "error": null
+    },
+    {
+      "node": "finalize_visit",
+      "step": "persist_visit",
+      "visit_id": "V01",
+      "started_at": "2026-12-26T18:20:16.216+00:00",
+      "duration_ms": 16.31,
+      "inputs": {
+        "status": "unconfirmed",
+        "call_outcome": "wrong_key"
+      },
+      "outputs": {
+        "visit_status": "unconfirmed",
+        "call_outcome": "wrong_key",
+        "human_handoff": true,
+        "handoff_kind": "unconfirmed_callback",
+        "call_responses_saved": 2,
+        "transcript_turns": 5,
+        "extracted": {
+          "appliance": null,
+          "problem": null,
+          "landmark": null,
+          "preferred_slot": null,
+          "language": null
+        },
+        "postgres": "visits + call_responses updated",
+        "mongodb": "call_transcripts + extracted_details inserted"
+      },
+      "prompt": null,
+      "provider": "postgres+mongodb",
+      "status": "ok",
+      "tags": [],
+      "error": null
+    },
+    {
+      "node": "decision_agent",
+      "step": "decision",
+      "visit_id": "V01",
+      "started_at": "2026-12-26T18:20:16.236+00:00",
+      "duration_ms": 0.0,
+      "inputs": {
+        "call_outcome": "wrong_key",
+        "final_status": "unconfirmed"
+      },
+      "outputs": {
+        "action": "hold_and_escalate",
+        "technician_id": "T1",
+        "slot": "09:00-11:00",
+        "human_handoff": true,
+        "reason": "Invalid menu response on 2 attempts (customer pressed 7 both times) — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 9:00–11:00 AM is held until 8:00 PM."
+      },
+      "prompt": null,
+      "provider": "policy-rules",
+      "status": "ok",
+      "tags": [],
+      "error": null
+    },
+    {
+      "node": "decision_agent",
+      "step": "schedule_built",
+      "visit_id": null,
+      "started_at": "2026-12-26T18:20:16.236+00:00",
+      "duration_ms": 19.75,
+      "inputs": {
+        "outcomes": 1,
+        "waitlist_enabled": false
+      },
+      "outputs": {
+        "counts": {
+          "active_schedule_rows": 10,
+          "visits_processed": 1,
+          "human_tasks": 1,
+          "waitlist_assigned": 0,
+          "waiting_left": 0
+        },
+        "open_slots": [
+          {
+            "slot": "14:00-16:00",
+            "technician_id": "T3"
+          },
+          {
+            "slot": "16:00-18:00",
+            "technician_id": "T3"
+          }
+        ]
+      },
+      "prompt": null,
+      "provider": "policy-rules",
+      "status": "ok",
+      "tags": [],
+      "error": null
+    }
+  ]
+}

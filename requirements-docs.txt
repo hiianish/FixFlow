@@ -1,0 +1,2 @@
+# Only needed to regenerate the two diagram PNGs (docs/flow_diagram.png, docs/integration_design.png)
+matplotlib>=3.8

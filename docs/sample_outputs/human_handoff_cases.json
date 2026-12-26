@@ -1,0 +1,56 @@
+[
+  {
+    "visit_id": "V06",
+    "customer_id": "C06",
+    "customer_name": "Imran Shaikh",
+    "action": "escalate_human",
+    "call_outcome": "urgent",
+    "human_priority": "urgent",
+    "reason": "Burning smell reported — possible fire or electric-shock hazard; safety instructions given and the case was escalated to a human immediately; technician flagged URGENT for 11:00 AM–1:00 PM."
+  },
+  {
+    "visit_id": "V01",
+    "customer_id": "C01",
+    "customer_name": "Ramesh Iyer",
+    "action": "hold_and_escalate",
+    "call_outcome": "wrong_key",
+    "human_priority": "high",
+    "reason": "Invalid menu response on 2 attempts (customer pressed 7 both times) — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 9:00–11:00 AM is held until 8:00 PM."
+  },
+  {
+    "visit_id": "V02",
+    "customer_id": "C02",
+    "customer_name": "Sunita Sharma",
+    "action": "hold_and_escalate",
+    "call_outcome": "no_answer",
+    "human_priority": "high",
+    "reason": "No answer on 3 call attempts — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 11:00 AM–1:00 PM is held until 8:00 PM."
+  },
+  {
+    "visit_id": "V04",
+    "customer_id": "C04",
+    "customer_name": "Vikram Patil",
+    "action": "escalate_human",
+    "call_outcome": "unclear_details",
+    "human_priority": "normal",
+    "reason": "Preferred time \"Come sometime after lunch, maybe\" is still unclear after one clarification (customer said \"I'm not sure, maybe either one.\") — human to confirm 2:00–4:00 PM or 4:00–6:00 PM; original slot T1 4:00–6:00 PM is held."
+  },
+  {
+    "visit_id": "V07",
+    "customer_id": "C07",
+    "customer_name": "Priya Nair",
+    "action": "escalate_human",
+    "call_outcome": "question_unanswered",
+    "human_priority": "normal",
+    "reason": "Question \"How much will the repair cost?\" is not answered by the FAQ or price list — passed to a human for a callback; slot T3 11:00 AM–1:00 PM is held."
+  },
+  {
+    "visit_id": "V08",
+    "customer_id": "C08",
+    "customer_name": "Karan Mehta",
+    "action": "cancel_and_dnc",
+    "call_outcome": "do_not_call",
+    "human_priority": "normal",
+    "reason": "Customer said \"Do not call me again\" — added to the do-not-call list, tomorrow's visit cancelled and slot T2 2:00–4:00 PM released to the waiting list; compliance review queued."
+  }
+]
