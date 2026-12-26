@@ -1,7 +1,7 @@
 # Test Results — FixFlow Voice AI Agent
 
 Generated from a real end-to-end run against PostgreSQL 16 + MongoDB 7 (visit date **2026-12-28**).  
-Run id: `batch-run-4e26fcdd` · LLM provider: `mock` (deterministic mock mode) · LangSmith: project `fixflow-voice-agent`, run name `batch-run`
+Run id: `batch-run-ff9f905d` · LLM provider: `mock` (deterministic mock mode) · LangSmith: project `fixflow-voice-agent`, run name `batch-run`
 
 ## Summary
 
@@ -15,7 +15,7 @@ Run id: `batch-run-4e26fcdd` · LLM provider: `mock` (deterministic mock mode) �
 | Waiting-list customers left unplaced | 0 |
 | PostgreSQL tables in use | customers, visits, technicians, waiting_list, call_responses, final_schedule, human_tasks |
 | MongoDB collections in use | call_transcripts, extracted_details, decision_logs, agent_runs |
-| Automated test suite | PASS — 66 passed in 3.57s |
+| Automated test suite | PASS — 66 passed in 3.26s |
 
 ## Scenario results — 8 edge cases + 2 happy paths
 
@@ -585,7 +585,7 @@ Result: **6 documents** — `V06` (urgent), `V01` (high), `V02` (high), `V04` (n
 
 ## Call responses saved (including no answer and wrong key)
 
-All **26** rows for run `batch-run-4e26fcdd` are in [`sample_outputs/call_responses.csv`](sample_outputs/call_responses.csv). Examples:
+All **26** rows for run `batch-run-ff9f905d` are in [`sample_outputs/call_responses.csv`](sample_outputs/call_responses.csv). Examples:
 
 | Visit | Attempt | Phase | Channel | Key | Outcome | Customer text | Agent reply |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -653,7 +653,7 @@ One saved document — `db.extracted_details.findOne({visit_id: 'V09'})` (`extra
 }
 ```
 
-Full samples: [`sample_outputs/extracted_details_samples.json`](sample_outputs/extracted_details_samples.json), [`sample_outputs/decision_logs.json`](sample_outputs/decision_logs.json), [`sample_outputs/transcripts.md`](sample_outputs/transcripts.md).
+Machine-readable exports of this run are in `sample_outputs/`: [`extracted_details_samples.json`](sample_outputs/extracted_details_samples.json), [`decision_logs.json`](sample_outputs/decision_logs.json), [`human_handoff_cases.json`](sample_outputs/human_handoff_cases.json), [`schedule_by_technician.csv`](sample_outputs/schedule_by_technician.csv), [`call_responses.csv`](sample_outputs/call_responses.csv), [`run_summary.json`](sample_outputs/run_summary.json).
 
 ## Fine-tuning JSONL samples
 

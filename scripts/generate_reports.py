@@ -134,17 +134,6 @@ def main() -> None:
         for r in schedule_rows:
             writer.writerow({k: r[k] for k in writer.fieldnames})
 
-    sched_md = ["# Final schedule by technician — " + visit_date.isoformat(), ""]
-    for tech in ("T1", "T2", "T3"):
-        rows = [r for r in schedule_rows if r["technician_id"] == tech]
-        sched_md.append(f"## {tech} — {rows[0]['technician'] if rows else ''}")
-        sched_md.append("")
-        sched_md.append(table(["Slot", "Visit", "Customer", "Appliance", "Schedule status", "Call outcome"],
-                              [[slot_label(r["slot"]), r["visit_id"], r["customer"], appliance_label(r["appliance_type"]),
-                                r["schedule_status"], r["call_outcome"]] for r in rows]))
-        sched_md.append("")
-    (OUT / "schedule_by_technician.md").write_text("\n".join(sched_md), encoding="utf-8")
-
     (OUT / "human_handoff_cases.json").write_text(json.dumps(human_cases, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "decision_logs.json").write_text(json.dumps(decision_docs, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     samples = {vid: extractions[vid]["extracted"] for vid in ("V09", "V05", "V04", "V10", "V07")}
@@ -156,20 +145,6 @@ def main() -> None:
         writer.writeheader()
         for r in call_rows:
             writer.writerow({k: r.get(k) for k in fields})
-
-    tx_md = ["# Call transcripts and decisions — run " + run_id, ""]
-    for sc in scenarios:
-        vid = sc["visit_id"]
-        tx = transcripts[vid]
-        dec = decisions.get(vid, {})
-        tx_md.append(f"## Case {sc['case']} — {sc['title']}  ({vid}, {tx['customer_name']})")
-        tx_md.append("")
-        tx_md.append(f"**Outcome:** `{tx['final_outcome']['status']}` / `{tx['final_outcome']['call_outcome']}` — "
-                     f"**Decision:** `{dec.get('action')}` — {dec.get('reason', '')}")
-        tx_md.append("")
-        tx_md.append(transcript_block(tx["turns"]))
-        tx_md.append("")
-    (OUT / "transcripts.md").write_text("\n".join(tx_md), encoding="utf-8")
 
     run_summary = {
         "run_id": run_id,
@@ -375,9 +350,13 @@ def main() -> None:
     L.append(json.dumps(extractions["V09"]["extracted"], ensure_ascii=False, indent=2))
     L.append("```")
     L.append("")
-    L.append("Full samples: [`sample_outputs/extracted_details_samples.json`](sample_outputs/extracted_details_samples.json), "
-             "[`sample_outputs/decision_logs.json`](sample_outputs/decision_logs.json), "
-             "[`sample_outputs/transcripts.md`](sample_outputs/transcripts.md).")
+    L.append("Machine-readable exports of this run are in `sample_outputs/`: "
+             "[`extracted_details_samples.json`](sample_outputs/extracted_details_samples.json), "
+             "[`decision_logs.json`](sample_outputs/decision_logs.json), "
+             "[`human_handoff_cases.json`](sample_outputs/human_handoff_cases.json), "
+             "[`schedule_by_technician.csv`](sample_outputs/schedule_by_technician.csv), "
+             "[`call_responses.csv`](sample_outputs/call_responses.csv), "
+             "[`run_summary.json`](sample_outputs/run_summary.json).")
     L.append("")
 
     L.append("## Fine-tuning JSONL samples")

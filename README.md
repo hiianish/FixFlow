@@ -213,7 +213,7 @@ WHERE fs.visit_date = CURRENT_DATE + 1
 ORDER BY t.id, fs.slot;
 ```
 
-Output: [`docs/sample_outputs/schedule_by_technician.md`](docs/sample_outputs/schedule_by_technician.md) (CSV alongside).
+Output: [`docs/sample_outputs/schedule_by_technician.csv`](docs/sample_outputs/schedule_by_technician.csv) and the grouped tables in [`docs/test_results.md`](docs/test_results.md).
 
 ### MongoDB queries
 
