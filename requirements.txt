@@ -18,3 +18,6 @@ scikit-learn>=1.5
 PyYAML>=6.0
 python-dotenv>=1.0
 pytest>=8.0
+
+# Diagram generation (scripts/make_diagrams.py)
+matplotlib>=3.8

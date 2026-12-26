@@ -84,7 +84,7 @@ Host ports are **5433** (PostgreSQL, database/user/password `fixflow`) and **270
 | `python -m fixflow.cli constraint` | Show PostgreSQL blocking a duplicate technician-slot booking |
 | `python -m fixflow.cli demo` | Full end-to-end demo |
 
-Helper scripts: `scripts/check_llm.py` (real-key check), `scripts/capture_traces.py` (send the successful, failed and batch runs to LangSmith), `scripts/generate_reports.py` (rebuild `docs/test_results.md` + `docs/sample_outputs/`), `scripts/make_diagrams.py` (diagram PNGs, needs `pip install -r requirements-docs.txt`), `scripts/build_finetuning_data.py` (JSONL).
+Helper scripts: `scripts/check_llm.py` (real-key check), `scripts/capture_traces.py` (send the successful, failed and batch runs to LangSmith), `scripts/generate_reports.py` (rebuild `docs/test_results.md`), `scripts/make_diagrams.py` (regenerate the two diagram PNGs).
 
 ### Quick demo flow
 
@@ -224,7 +224,7 @@ WHERE fs.visit_date = CURRENT_DATE + 1
 ORDER BY t.id, fs.slot;
 ```
 
-Output: [`docs/sample_outputs/schedule_by_technician.csv`](docs/sample_outputs/schedule_by_technician.csv) and the grouped tables in [`docs/test_results.md`](docs/test_results.md).
+The grouped result is in [`docs/test_results.md`](docs/test_results.md).
 
 ### MongoDB queries
 
@@ -254,7 +254,7 @@ db.decision_logs.find(
 ).sort({ priority_rank: 1, visit_id: 1 })
 ```
 
-Returns 6 documents: V06 (urgent), V01, V02 (high), V04, V07, V08 (normal). Sample outputs: [`docs/sample_outputs/`](docs/sample_outputs).
+Returns 6 documents: V06 (urgent), V01, V02 (high), V04, V07, V08 (normal) — the same list is in [`docs/test_results.md`](docs/test_results.md).
 
 ---
 
@@ -299,7 +299,7 @@ Open https://smith.langchain.com → project `fixflow-voice-agent`, filter by ru
 
 ## Fine-tuning data
 
-[`data/fine_tuning_samples.jsonl`](data/fine_tuning_samples.jsonl) — 10 chat-format examples (`system`, `user`, `assistant`) where the assistant content is the extraction JSON, covering Hindi, Hinglish and English: all-in-one replies, single fields, vague time, urgent report, do-not-call and cancellation reversal. Optional training data for the extraction step; not required at runtime. Regenerate with `python scripts/build_finetuning_data.py`; validate with `python -m pytest tests/test_finetuning.py -q`.
+[`data/fine_tuning_samples.jsonl`](data/fine_tuning_samples.jsonl) — 10 chat-format examples (`system`, `user`, `assistant`) where the assistant content is the extraction JSON, covering Hindi, Hinglish and English: all-in-one replies, single fields, vague time, urgent report, do-not-call and cancellation reversal. Optional training data for the extraction step; not required at runtime. Validate the format with `python -m pytest tests/test_finetuning.py -q`.
 
 ---
 
@@ -325,7 +325,7 @@ python -m pytest -q
 | `tests/test_graph_e2e.py` (20) | Full batch against PostgreSQL + MongoDB: all 10 scenario outcomes, 26 call responses, 12 unique filled slots, cancelled history, wait-list order, human tasks, Mongo queries, DNC flag, `UniqueViolation` on duplicate slot, per-step run events |
 | `tests/test_finetuning.py` (2) | JSONL has 10 valid examples covering all languages and intents |
 
-Generated from a real run: [`docs/test_results.md`](docs/test_results.md), [`docs/sample_outputs/`](docs/sample_outputs).
+Generated from a real run: [`docs/test_results.md`](docs/test_results.md).
 
 ---
 
@@ -336,7 +336,6 @@ Generated from a real run: [`docs/test_results.md`](docs/test_results.md), [`doc
 ├── README.md
 ├── docker-compose.yml
 ├── requirements.txt
-├── requirements-docs.txt
 ├── .env.example
 ├── pytest.ini
 ├── data/
@@ -372,14 +371,12 @@ Generated from a real run: [`docs/test_results.md`](docs/test_results.md), [`doc
 │   ├── check_llm.py
 │   ├── capture_traces.py
 │   ├── generate_reports.py
-│   ├── make_diagrams.py
-│   └── build_finetuning_data.py
+│   └── make_diagrams.py
 ├── tests/
 └── docs/
     ├── flow_diagram.png
     ├── integration_design.png
-    ├── test_results.md
-    └── sample_outputs/
+    └── test_results.md
 ```
 
 ---

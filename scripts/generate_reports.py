@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import csv
 import json
 import os
 import subprocess
@@ -21,7 +20,6 @@ from fixflow.domain import SLOTS, appliance_label, slot_label, tomorrow
 from fixflow.runner import build_context, load_scenarios, reset_database, run_batch
 
 DOCS = ROOT / "docs"
-OUT = DOCS / "sample_outputs"
 
 def md(text) -> str:
     return str(text if text is not None else "—").replace("|", "\\|").replace("\n", " ")
@@ -70,7 +68,6 @@ MONGO_HUMAN_QUERY = """db.decision_logs.find(
 ).sort({ priority_rank: 1, visit_id: 1 })"""
 
 def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
     ctx = build_context()
     if not (ctx.store.ping() and ctx.mongo.ping()):
         raise SystemExit("PostgreSQL/MongoDB not reachable - run `docker compose up -d` first.")
@@ -90,7 +87,6 @@ def main() -> None:
     extractions = {d["visit_id"]: d for d in ctx.mongo.find("extracted_details", {"run_id": run_id}, limit=100)}
     decision_docs = ctx.mongo.find("decision_logs", {"run_id": run_id}, limit=200)
     human_cases = ctx.mongo.human_handoff_cases(run_id)
-    agent_run = ctx.mongo.find_one("agent_runs", {"run_id": run_id})
     calls_by_visit = defaultdict(list)
     for r in call_rows:
         calls_by_visit[r["visit_id"]].append(r)
@@ -126,47 +122,6 @@ def main() -> None:
     test_lines = [ln for ln in (proc.stdout or "").splitlines() if ln.strip()]
     pytest_summary = next((ln for ln in reversed(test_lines) if "passed" in ln or "failed" in ln), (test_lines[-1] if test_lines else "not run"))
     pytest_ok = proc.returncode == 0
-
-    with open(OUT / "schedule_by_technician.csv", "w", newline="", encoding="utf-8-sig") as fh:
-        writer = csv.DictWriter(fh, fieldnames=["technician_id", "technician", "slot", "visit_id", "customer",
-                                                "appliance_type", "schedule_status", "priority", "call_outcome"])
-        writer.writeheader()
-        for r in schedule_rows:
-            writer.writerow({k: r[k] for k in writer.fieldnames})
-
-    (OUT / "human_handoff_cases.json").write_text(json.dumps(human_cases, ensure_ascii=False, indent=2), encoding="utf-8")
-    (OUT / "decision_logs.json").write_text(json.dumps(decision_docs, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
-    samples = {vid: extractions[vid]["extracted"] for vid in ("V09", "V05", "V04", "V10", "V07")}
-    (OUT / "extracted_details_samples.json").write_text(json.dumps(samples, ensure_ascii=False, indent=2), encoding="utf-8")
-    with open(OUT / "call_responses.csv", "w", newline="", encoding="utf-8-sig") as fh:
-        fields = ["run_id", "visit_id", "customer_name", "attempt_no", "phase", "channel", "dtmf_key", "outcome",
-                  "customer_text", "agent_reply", "language"]
-        writer = csv.DictWriter(fh, fieldnames=fields)
-        writer.writeheader()
-        for r in call_rows:
-            writer.writerow({k: r.get(k) for k in fields})
-
-    run_summary = {
-        "run_id": run_id,
-        "run_name": result.run_name,
-        "visit_date": visit_date.isoformat(),
-        "generated_at": result.state.get("finished_at"),
-        "provider": ctx.settings.llm_provider,
-        "langsmith": {
-            "project": ctx.settings.langsmith_project,
-            "run_name": result.run_name,
-            "cloud_tracing": bool(ctx.settings.langsmith_tracing and ctx.settings.langsmith_api_key),
-        },
-        "counts": result.decision.get("counts"),
-        "postgres_rows": {t: ctx.store.count_rows(t) for t in ("customers", "visits", "technicians", "waiting_list",
-                                                               "call_responses", "final_schedule", "human_tasks")},
-        "mongo_documents": {c: ctx.mongo.count(c) for c in ("call_transcripts", "extracted_details", "decision_logs", "agent_runs")},
-        "rag_checks": rag_checks,
-        "constraint_check": constraint,
-        "pytest": {"ok": pytest_ok, "summary": pytest_summary},
-        "agent_run": agent_run,
-    }
-    (OUT / "run_summary.json").write_text(json.dumps(run_summary, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
 
     L: list[str] = []
     counts = result.decision.get("counts", {})
@@ -287,8 +242,7 @@ def main() -> None:
     L.append(MONGO_HUMAN_QUERY)
     L.append("```")
     L.append("")
-    L.append(f"Result: **{len(human_cases)} documents** — " + ", ".join(f"`{c['visit_id']}` ({c['human_priority']})" for c in human_cases)
-             + ". Full JSON: [`sample_outputs/human_handoff_cases.json`](sample_outputs/human_handoff_cases.json).")
+    L.append(f"Result: **{len(human_cases)} documents** — " + ", ".join(f"`{c['visit_id']}` ({c['human_priority']})" for c in human_cases) + ".")
     L.append("")
     L.append("```json")
     L.append(json.dumps(human_cases[:2], ensure_ascii=False, indent=2))
@@ -297,8 +251,7 @@ def main() -> None:
 
     L.append("## Call responses saved (including no answer and wrong key)")
     L.append("")
-    L.append(f"All **{len(call_rows)}** rows for run `{run_id}` are in [`sample_outputs/call_responses.csv`](sample_outputs/call_responses.csv). "
-             "Examples:")
+    L.append(f"All **{len(call_rows)}** rows saved for run `{run_id}` — examples:")
     L.append("")
     examples = calls_by_visit["V01"] + calls_by_visit["V02"]
     L.append(table(["Visit", "Attempt", "Phase", "Channel", "Key", "Outcome", "Customer text", "Agent reply"],
@@ -350,13 +303,6 @@ def main() -> None:
     L.append(json.dumps(extractions["V09"]["extracted"], ensure_ascii=False, indent=2))
     L.append("```")
     L.append("")
-    L.append("Machine-readable exports of this run are in `sample_outputs/`: "
-             "[`extracted_details_samples.json`](sample_outputs/extracted_details_samples.json), "
-             "[`decision_logs.json`](sample_outputs/decision_logs.json), "
-             "[`human_handoff_cases.json`](sample_outputs/human_handoff_cases.json), "
-             "[`schedule_by_technician.csv`](sample_outputs/schedule_by_technician.csv), "
-             "[`call_responses.csv`](sample_outputs/call_responses.csv), "
-             "[`run_summary.json`](sample_outputs/run_summary.json).")
     L.append("")
 
     L.append("## Fine-tuning JSONL samples")
@@ -381,14 +327,13 @@ def main() -> None:
     L.append("```bash")
     L.append("docker compose up -d")
     L.append("python -m fixflow.cli demo          # reset DBs + run all 10 calls + schedule + queries")
-    L.append("python scripts/generate_reports.py  # rebuild this file and docs/sample_outputs/")
+    L.append("python scripts/generate_reports.py  # rebuild this file")
     L.append("python -m pytest -q                 # automated suite")
     L.append("```")
     L.append("")
 
     (DOCS / "test_results.md").write_text("\n".join(L), encoding="utf-8")
     print(f"Wrote {DOCS / 'test_results.md'}")
-    print(f"Wrote sample outputs to {OUT}")
     print("pytest:", pytest_ok, pytest_summary)
 
 if __name__ == "__main__":

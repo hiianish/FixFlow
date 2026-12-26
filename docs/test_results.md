@@ -1,7 +1,7 @@
 # Test Results — FixFlow Voice AI Agent
 
 Generated from a real end-to-end run against PostgreSQL 16 + MongoDB 7 (visit date **2026-12-28**).  
-Run id: `batch-run-ff9f905d` · LLM provider: `mock` (deterministic mock mode) · LangSmith: project `fixflow-voice-agent`, run name `batch-run`
+Run id: `batch-run-c3d3fb9f` · LLM provider: `mock` (deterministic mock mode) · LangSmith: project `fixflow-voice-agent`, run name `batch-run`
 
 ## Summary
 
@@ -558,7 +558,7 @@ db.decision_logs.find(
 ).sort({ priority_rank: 1, visit_id: 1 })
 ```
 
-Result: **6 documents** — `V06` (urgent), `V01` (high), `V02` (high), `V04` (normal), `V07` (normal), `V08` (normal). Full JSON: [`sample_outputs/human_handoff_cases.json`](sample_outputs/human_handoff_cases.json).
+Result: **6 documents** — `V06` (urgent), `V01` (high), `V02` (high), `V04` (normal), `V07` (normal), `V08` (normal).
 
 ```json
 [
@@ -585,7 +585,7 @@ Result: **6 documents** — `V06` (urgent), `V01` (high), `V02` (high), `V04` (n
 
 ## Call responses saved (including no answer and wrong key)
 
-All **26** rows for run `batch-run-ff9f905d` are in [`sample_outputs/call_responses.csv`](sample_outputs/call_responses.csv). Examples:
+All **26** rows saved for run `batch-run-c3d3fb9f` — examples:
 
 | Visit | Attempt | Phase | Channel | Key | Outcome | Customer text | Agent reply |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -653,7 +653,6 @@ One saved document — `db.extracted_details.findOne({visit_id: 'V09'})` (`extra
 }
 ```
 
-Machine-readable exports of this run are in `sample_outputs/`: [`extracted_details_samples.json`](sample_outputs/extracted_details_samples.json), [`decision_logs.json`](sample_outputs/decision_logs.json), [`human_handoff_cases.json`](sample_outputs/human_handoff_cases.json), [`schedule_by_technician.csv`](sample_outputs/schedule_by_technician.csv), [`call_responses.csv`](sample_outputs/call_responses.csv), [`run_summary.json`](sample_outputs/run_summary.json).
 
 ## Fine-tuning JSONL samples
 
@@ -677,6 +676,6 @@ Machine-readable exports of this run are in `sample_outputs/`: [`extracted_detai
 ```bash
 docker compose up -d
 python -m fixflow.cli demo          # reset DBs + run all 10 calls + schedule + queries
-python scripts/generate_reports.py  # rebuild this file and docs/sample_outputs/
+python scripts/generate_reports.py  # rebuild this file
 python -m pytest -q                 # automated suite
 ```
