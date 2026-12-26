@@ -1,12 +1,12 @@
 {
   "note": "Canonical traces generated in deterministic mock LLM mode on a freshly seeded database.",
   "langsmith": {
-    "enabled": false,
+    "enabled": true,
     "project": "fixflow-voice-agent",
     "endpoint": "https://api.smith.langchain.com"
   },
   "successful_trace": {
-    "run_id": "successful-call-C10-confirmed-eaf30673",
+    "run_id": "successful-call-C10-confirmed-14bb5c7f",
     "run_name": "successful-call-C10-confirmed",
     "trace_file": "artifacts/traces/successful-call-C10-confirmed.json",
     "events": 6,
@@ -22,7 +22,7 @@
     }
   },
   "failed_trace": {
-    "run_id": "failed-call-C01-wrong-key-d03b9dcf",
+    "run_id": "failed-call-C01-wrong-key-cd26f0e2",
     "run_name": "failed-call-C01-wrong-key",
     "trace_file": "artifacts/traces/failed-call-C01-wrong-key.json",
     "events": 7,
@@ -38,7 +38,7 @@
     }
   },
   "batch_run": {
-    "run_id": "batch-run-ce524710",
+    "run_id": "batch-run-d437899a",
     "run_name": "batch-run",
     "trace_file": "artifacts/traces/batch-run.json",
     "events": 67,

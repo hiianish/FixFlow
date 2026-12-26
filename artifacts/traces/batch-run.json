@@ -1,20 +1,20 @@
 {
-  "id": "batch-run-ce524710",
+  "id": "batch-run-d437899a",
   "name": "batch-run",
   "run_type": "chain",
-  "start_time": "2026-12-26T18:20:16.528+00:00",
-  "end_time": "2026-12-26T18:20:17.106+00:00",
+  "start_time": "2026-12-26T18:57:40.583+00:00",
+  "end_time": "2026-12-26T18:57:41.348+00:00",
   "tags": [
     "fixflow-voice-agent",
     "batch"
   ],
   "extra": {
     "metadata": {
-      "run_id": "batch-run-ce524710",
+      "run_id": "batch-run-d437899a",
       "run_name": "batch-run",
       "provider": "mock",
-      "langsmith_cloud_tracing": false,
-      "started_at": "2026-12-26T18:20:16+00:00"
+      "langsmith_cloud_tracing": true,
+      "started_at": "2026-12-26T18:57:40+00:00"
     }
   },
   "inputs": {
@@ -249,7 +249,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.528+00:00",
+          "started_at": "2026-12-26T18:57:40.583+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V01"
@@ -291,7 +291,7 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.529+00:00",
+          "started_at": "2026-12-26T18:57:40.583+00:00",
           "duration_ms": 0.01,
           "inputs": {
             "attempt": 1,
@@ -317,8 +317,8 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.530+00:00",
-          "duration_ms": 0.01,
+          "started_at": "2026-12-26T18:57:40.599+00:00",
+          "duration_ms": 0.07,
           "inputs": {
             "attempt": 2,
             "channel": "dtmf",
@@ -361,8 +361,8 @@
           "node": "human_handoff",
           "step": "handoff",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.530+00:00",
-          "duration_ms": 0.0,
+          "started_at": "2026-12-26T18:57:40.602+00:00",
+          "duration_ms": 0.02,
           "inputs": {
             "outcome_status": "unconfirmed",
             "call_outcome": "wrong_key"
@@ -404,8 +404,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.549+00:00",
-          "duration_ms": 18.24,
+          "started_at": "2026-12-26T18:57:40.630+00:00",
+          "duration_ms": 22.86,
           "inputs": {
             "status": "unconfirmed",
             "call_outcome": "wrong_key"
@@ -465,7 +465,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V02",
-          "started_at": "2026-12-26T18:20:16.562+00:00",
+          "started_at": "2026-12-26T18:57:40.641+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V02"
@@ -507,8 +507,8 @@
           "node": "calling_agent",
           "step": "menu_no_answer",
           "visit_id": "V02",
-          "started_at": "2026-12-26T18:20:16.562+00:00",
-          "duration_ms": 0.01,
+          "started_at": "2026-12-26T18:57:40.650+00:00",
+          "duration_ms": 0.03,
           "inputs": {
             "attempt": 1,
             "input": "no_answer"
@@ -530,8 +530,8 @@
           "node": "calling_agent",
           "step": "menu_no_answer",
           "visit_id": "V02",
-          "started_at": "2026-12-26T18:20:16.563+00:00",
-          "duration_ms": 0.01,
+          "started_at": "2026-12-26T18:57:40.652+00:00",
+          "duration_ms": 0.02,
           "inputs": {
             "attempt": 2,
             "input": "no_answer"
@@ -553,8 +553,8 @@
           "node": "calling_agent",
           "step": "menu_no_answer",
           "visit_id": "V02",
-          "started_at": "2026-12-26T18:20:16.564+00:00",
-          "duration_ms": 0.01,
+          "started_at": "2026-12-26T18:57:40.657+00:00",
+          "duration_ms": 0.02,
           "inputs": {
             "attempt": 3,
             "input": "no_answer"
@@ -592,8 +592,8 @@
           "node": "human_handoff",
           "step": "handoff",
           "visit_id": "V02",
-          "started_at": "2026-12-26T18:20:16.564+00:00",
-          "duration_ms": 0.0,
+          "started_at": "2026-12-26T18:57:40.657+00:00",
+          "duration_ms": 0.02,
           "inputs": {
             "outcome_status": "unconfirmed",
             "call_outcome": "no_answer"
@@ -635,8 +635,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V02",
-          "started_at": "2026-12-26T18:20:16.584+00:00",
-          "duration_ms": 18.85,
+          "started_at": "2026-12-26T18:57:40.700+00:00",
+          "duration_ms": 33.68,
           "inputs": {
             "status": "unconfirmed",
             "call_outcome": "no_answer"
@@ -696,7 +696,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V03",
-          "started_at": "2026-12-26T18:20:16.605+00:00",
+          "started_at": "2026-12-26T18:57:40.712+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V03"
@@ -738,7 +738,7 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V03",
-          "started_at": "2026-12-26T18:20:16.606+00:00",
+          "started_at": "2026-12-26T18:57:40.712+00:00",
           "duration_ms": 0.01,
           "inputs": {
             "attempt": 1,
@@ -782,8 +782,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V03",
-          "started_at": "2026-12-26T18:20:16.612+00:00",
-          "duration_ms": 5.83,
+          "started_at": "2026-12-26T18:57:40.729+00:00",
+          "duration_ms": 6.91,
           "inputs": {
             "expected_field": "problem",
             "customer_text": "Actually, I will not be home."
@@ -823,8 +823,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V03",
-          "started_at": "2026-12-26T18:20:16.636+00:00",
-          "duration_ms": 21.67,
+          "started_at": "2026-12-26T18:57:40.761+00:00",
+          "duration_ms": 25.75,
           "inputs": {
             "status": "cancelled",
             "call_outcome": "cancelled_after_confirm"
@@ -884,7 +884,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V04",
-          "started_at": "2026-12-26T18:20:16.655+00:00",
+          "started_at": "2026-12-26T18:57:40.773+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V04"
@@ -926,8 +926,8 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V04",
-          "started_at": "2026-12-26T18:20:16.656+00:00",
-          "duration_ms": 0.04,
+          "started_at": "2026-12-26T18:57:40.773+00:00",
+          "duration_ms": 0.01,
           "inputs": {
             "attempt": 1,
             "channel": "dtmf",
@@ -970,8 +970,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V04",
-          "started_at": "2026-12-26T18:20:16.658+00:00",
-          "duration_ms": 1.83,
+          "started_at": "2026-12-26T18:57:40.785+00:00",
+          "duration_ms": 3.12,
           "inputs": {
             "expected_field": "problem",
             "customer_text": "The washing machine is not draining water."
@@ -997,8 +997,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V04",
-          "started_at": "2026-12-26T18:20:16.659+00:00",
-          "duration_ms": 1.14,
+          "started_at": "2026-12-26T18:57:40.787+00:00",
+          "duration_ms": 2.85,
           "inputs": {
             "expected_field": "landmark",
             "customer_text": "I'm near the bus depot in Andheri East."
@@ -1022,8 +1022,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V04",
-          "started_at": "2026-12-26T18:20:16.661+00:00",
-          "duration_ms": 1.49,
+          "started_at": "2026-12-26T18:57:40.787+00:00",
+          "duration_ms": 2.67,
           "inputs": {
             "expected_field": "slot",
             "customer_text": "Come sometime after lunch, maybe."
@@ -1048,8 +1048,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V04",
-          "started_at": "2026-12-26T18:20:16.663+00:00",
-          "duration_ms": 1.37,
+          "started_at": "2026-12-26T18:57:40.787+00:00",
+          "duration_ms": 2.61,
           "inputs": {
             "expected_field": "clarify",
             "customer_text": "I'm not sure, maybe either one."
@@ -1091,8 +1091,8 @@
           "node": "human_handoff",
           "step": "handoff",
           "visit_id": "V04",
-          "started_at": "2026-12-26T18:20:16.665+00:00",
-          "duration_ms": 0.02,
+          "started_at": "2026-12-26T18:57:40.787+00:00",
+          "duration_ms": 0.06,
           "inputs": {
             "outcome_status": "pending_human",
             "call_outcome": "unclear_details"
@@ -1134,8 +1134,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V04",
-          "started_at": "2026-12-26T18:20:16.689+00:00",
-          "duration_ms": 23.74,
+          "started_at": "2026-12-26T18:57:40.829+00:00",
+          "duration_ms": 27.01,
           "inputs": {
             "status": "pending_human",
             "call_outcome": "unclear_details"
@@ -1195,7 +1195,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V05",
-          "started_at": "2026-12-26T18:20:16.712+00:00",
+          "started_at": "2026-12-26T18:57:40.841+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V05"
@@ -1237,8 +1237,8 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V05",
-          "started_at": "2026-12-26T18:20:16.713+00:00",
-          "duration_ms": 0.01,
+          "started_at": "2026-12-26T18:57:40.841+00:00",
+          "duration_ms": 0.03,
           "inputs": {
             "attempt": 1,
             "channel": "dtmf",
@@ -1281,8 +1281,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V05",
-          "started_at": "2026-12-26T18:20:16.714+00:00",
-          "duration_ms": 0.68,
+          "started_at": "2026-12-26T18:57:40.852+00:00",
+          "duration_ms": 2.57,
           "inputs": {
             "expected_field": "problem",
             "customer_text": "The AC is not cooling properly."
@@ -1308,8 +1308,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V05",
-          "started_at": "2026-12-26T18:20:16.716+00:00",
-          "duration_ms": 1.57,
+          "started_at": "2026-12-26T18:57:40.857+00:00",
+          "duration_ms": 2.75,
           "inputs": {
             "expected_field": "landmark",
             "customer_text": "It's opposite the bus depot in Sector 12, Kharghar."
@@ -1333,8 +1333,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V05",
-          "started_at": "2026-12-26T18:20:16.718+00:00",
-          "duration_ms": 1.34,
+          "started_at": "2026-12-26T18:57:40.858+00:00",
+          "duration_ms": 1.3,
           "inputs": {
             "expected_field": "slot",
             "customer_text": "Tomorrow 9 to 11 in the morning."
@@ -1359,8 +1359,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V05",
-          "started_at": "2026-12-26T18:20:16.748+00:00",
-          "duration_ms": 0.86,
+          "started_at": "2026-12-26T18:57:40.885+00:00",
+          "duration_ms": 1.32,
           "inputs": {
             "expected_field": "slot_offer",
             "customer_text": "Okay, 2 to 4 PM works for me."
@@ -1406,8 +1406,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V05",
-          "started_at": "2026-12-26T18:20:16.775+00:00",
-          "duration_ms": 24.36,
+          "started_at": "2026-12-26T18:57:40.915+00:00",
+          "duration_ms": 25.04,
           "inputs": {
             "status": "rescheduled",
             "call_outcome": "rescheduled"
@@ -1467,7 +1467,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V06",
-          "started_at": "2026-12-26T18:20:16.793+00:00",
+          "started_at": "2026-12-26T18:57:40.931+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V06"
@@ -1509,7 +1509,7 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V06",
-          "started_at": "2026-12-26T18:20:16.794+00:00",
+          "started_at": "2026-12-26T18:57:40.932+00:00",
           "duration_ms": 0.01,
           "inputs": {
             "attempt": 1,
@@ -1553,8 +1553,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V06",
-          "started_at": "2026-12-26T18:20:16.795+00:00",
-          "duration_ms": 0.44,
+          "started_at": "2026-12-26T18:57:40.938+00:00",
+          "duration_ms": 2.88,
           "inputs": {
             "expected_field": "problem",
             "customer_text": "There is a burning smell coming from the microwave."
@@ -1602,8 +1602,8 @@
           "node": "human_handoff",
           "step": "handoff",
           "visit_id": "V06",
-          "started_at": "2026-12-26T18:20:16.796+00:00",
-          "duration_ms": 0.04,
+          "started_at": "2026-12-26T18:57:40.944+00:00",
+          "duration_ms": 0.05,
           "inputs": {
             "outcome_status": "urgent_escalated",
             "call_outcome": "urgent"
@@ -1645,8 +1645,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V06",
-          "started_at": "2026-12-26T18:20:16.824+00:00",
-          "duration_ms": 24.44,
+          "started_at": "2026-12-26T18:57:40.970+00:00",
+          "duration_ms": 22.84,
           "inputs": {
             "status": "urgent_escalated",
             "call_outcome": "urgent"
@@ -1706,7 +1706,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V07",
-          "started_at": "2026-12-26T18:20:16.838+00:00",
+          "started_at": "2026-12-26T18:57:40.981+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V07"
@@ -1748,8 +1748,8 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V07",
-          "started_at": "2026-12-26T18:20:16.839+00:00",
-          "duration_ms": 0.01,
+          "started_at": "2026-12-26T18:57:40.988+00:00",
+          "duration_ms": 0.02,
           "inputs": {
             "attempt": 1,
             "channel": "dtmf",
@@ -1792,8 +1792,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V07",
-          "started_at": "2026-12-26T18:20:16.840+00:00",
-          "duration_ms": 0.48,
+          "started_at": "2026-12-26T18:57:40.994+00:00",
+          "duration_ms": 2.47,
           "inputs": {
             "expected_field": "problem",
             "customer_text": "How much will the repair cost?"
@@ -1835,8 +1835,8 @@
           "node": "rag_agent",
           "step": "rag_answer",
           "visit_id": "V07",
-          "started_at": "2026-12-26T18:20:16.853+00:00",
-          "duration_ms": 12.19,
+          "started_at": "2026-12-26T18:57:41.025+00:00",
+          "duration_ms": 22.49,
           "inputs": {
             "question": "How much will the repair cost?"
           },
@@ -1915,8 +1915,8 @@
           "node": "human_handoff",
           "step": "handoff",
           "visit_id": "V07",
-          "started_at": "2026-12-26T18:20:16.855+00:00",
-          "duration_ms": 0.08,
+          "started_at": "2026-12-26T18:57:41.028+00:00",
+          "duration_ms": 0.1,
           "inputs": {
             "outcome_status": "pending_human",
             "call_outcome": "question_unanswered"
@@ -1958,8 +1958,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V07",
-          "started_at": "2026-12-26T18:20:16.880+00:00",
-          "duration_ms": 22.87,
+          "started_at": "2026-12-26T18:57:41.061+00:00",
+          "duration_ms": 22.55,
           "inputs": {
             "status": "pending_human",
             "call_outcome": "question_unanswered"
@@ -2019,7 +2019,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V08",
-          "started_at": "2026-12-26T18:20:16.894+00:00",
+          "started_at": "2026-12-26T18:57:41.075+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V08"
@@ -2061,8 +2061,8 @@
           "node": "calling_agent",
           "step": "menu_voice",
           "visit_id": "V08",
-          "started_at": "2026-12-26T18:20:16.895+00:00",
-          "duration_ms": 1.07,
+          "started_at": "2026-12-26T18:57:41.075+00:00",
+          "duration_ms": 4.4,
           "inputs": {
             "attempt": 1,
             "channel": "voice",
@@ -2076,7 +2076,7 @@
             "next_route": "finalize_visit",
             "human_handoff": false
           },
-          "prompt": "System: You are the calling agent for FixFlow HomeCare, a home appliance repair service. You call customers to confirm tomorrow's repair visit. The recorded menu says: 'Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.'\nClassify the customer's spoken reply into exactly one intent:\n- confirm: agrees to tomorrow's visit\n- cancel: wants to cancel\n- reschedule: wants a different time/day\n- do_not_call: asks not to be called again\n- question: asks a question (copy the exact question into 'question')\n- unknown: anything else\nThe customer may speak English, Hindi or Hinglish; understand all three. Set confidence between 0 and 1.\nHuman: Visit: V08 | Karan Mehta | tomorrow 2026-12-27 | slot 2:00–4:00 PM | appliance water_heater | issue leaking\nCustomer said (voice): Do not call me again.",
+          "prompt": "System: You are the calling agent for FixFlow HomeCare, a home appliance repair service. You call customers to confirm tomorrow's repair visit. The recorded menu says: 'Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.'\nClassify the customer's spoken reply into exactly one intent:\n- confirm: agrees to tomorrow's visit\n- cancel: wants to cancel\n- reschedule: wants a different time/day\n- do_not_call: asks not to be called again\n- question: asks a question (copy the exact question into 'question')\n- unknown: anything else\nThe customer may speak English, Hindi or Hinglish; understand all three. Set confidence between 0 and 1.\nHuman: Visit: V08 | Karan Mehta | tomorrow 2026-12-28 | slot 2:00–4:00 PM | appliance water_heater | issue leaking\nCustomer said (voice): Do not call me again.",
           "provider": "deterministic-mock",
           "status": "ok",
           "tags": [],
@@ -2105,8 +2105,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V08",
-          "started_at": "2026-12-26T18:20:16.916+00:00",
-          "duration_ms": 19.17,
+          "started_at": "2026-12-26T18:57:41.120+00:00",
+          "duration_ms": 25.31,
           "inputs": {
             "status": "do_not_call",
             "call_outcome": "do_not_call"
@@ -2166,7 +2166,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V09",
-          "started_at": "2026-12-26T18:20:16.930+00:00",
+          "started_at": "2026-12-26T18:57:41.146+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V09"
@@ -2208,8 +2208,8 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V09",
-          "started_at": "2026-12-26T18:20:16.931+00:00",
-          "duration_ms": 0.01,
+          "started_at": "2026-12-26T18:57:41.149+00:00",
+          "duration_ms": 0.04,
           "inputs": {
             "attempt": 1,
             "channel": "dtmf",
@@ -2252,8 +2252,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V09",
-          "started_at": "2026-12-26T18:20:16.932+00:00",
-          "duration_ms": 0.49,
+          "started_at": "2026-12-26T18:57:41.155+00:00",
+          "duration_ms": 4.06,
           "inputs": {
             "expected_field": "problem",
             "customer_text": "फ्रिज ठीक नहीं चल रहा है, अंधेरी ईस्ट स्टेशन के पास, सुबह 9 से 11"
@@ -2305,8 +2305,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V09",
-          "started_at": "2026-12-26T18:20:16.976+00:00",
-          "duration_ms": 25.27,
+          "started_at": "2026-12-26T18:57:41.206+00:00",
+          "duration_ms": 25.49,
           "inputs": {
             "status": "confirmed",
             "call_outcome": "confirmed"
@@ -2366,7 +2366,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V10",
-          "started_at": "2026-12-26T18:20:16.994+00:00",
+          "started_at": "2026-12-26T18:57:41.224+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V10"
@@ -2408,8 +2408,8 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V10",
-          "started_at": "2026-12-26T18:20:16.995+00:00",
-          "duration_ms": 0.01,
+          "started_at": "2026-12-26T18:57:41.226+00:00",
+          "duration_ms": 0.05,
           "inputs": {
             "attempt": 1,
             "channel": "dtmf",
@@ -2452,8 +2452,8 @@
           "node": "detail_agent",
           "step": "extract_turn",
           "visit_id": "V10",
-          "started_at": "2026-12-26T18:20:16.996+00:00",
-          "duration_ms": 0.71,
+          "started_at": "2026-12-26T18:57:41.228+00:00",
+          "duration_ms": 3.28,
           "inputs": {
             "expected_field": "problem",
             "customer_text": "My washing machine is not spinning properly, I live near the bus depot in Andheri West, and 9 to 11 tomorrow morning is fine."
@@ -2505,8 +2505,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V10",
-          "started_at": "2026-12-26T18:20:17.038+00:00",
-          "duration_ms": 25.69,
+          "started_at": "2026-12-26T18:57:41.277+00:00",
+          "duration_ms": 21.4,
           "inputs": {
             "status": "confirmed",
             "call_outcome": "confirmed"
@@ -2566,7 +2566,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "wrong_key",
@@ -2607,7 +2607,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V02",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "no_answer",
@@ -2648,7 +2648,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V03",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "cancelled_after_confirm",
@@ -2689,7 +2689,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V04",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "unclear_details",
@@ -2730,7 +2730,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V05",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "rescheduled",
@@ -2771,7 +2771,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V06",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "urgent",
@@ -2812,7 +2812,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V07",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "question_unanswered",
@@ -2853,7 +2853,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V08",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "do_not_call",
@@ -2894,7 +2894,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V09",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "confirmed",
@@ -2935,7 +2935,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V10",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "confirmed",
@@ -2976,7 +2976,7 @@
           "node": "decision_agent",
           "step": "waitlist_assign",
           "visit_id": "V11",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "waitlist_customer": "Farah Khan",
@@ -3013,7 +3013,7 @@
           "node": "decision_agent",
           "step": "waitlist_assign",
           "visit_id": "V12",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "waitlist_customer": "Rohit Verma",
@@ -3050,7 +3050,7 @@
           "node": "decision_agent",
           "step": "waitlist_assign",
           "visit_id": "V13",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "waitlist_customer": "Meera Joshi",
@@ -3087,7 +3087,7 @@
           "node": "decision_agent",
           "step": "waitlist_assign",
           "visit_id": "V14",
-          "started_at": "2026-12-26T18:20:17.104+00:00",
+          "started_at": "2026-12-26T18:57:41.340+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "waitlist_customer": "Abdul Rahman",
@@ -3123,8 +3123,8 @@
           "node": "decision_agent",
           "step": "schedule_built",
           "visit_id": null,
-          "started_at": "2026-12-26T18:20:17.104+00:00",
-          "duration_ms": 65.12,
+          "started_at": "2026-12-26T18:57:41.340+00:00",
+          "duration_ms": 60.93,
           "inputs": {
             "outcomes": 10,
             "waitlist_enabled": true
@@ -3163,7 +3163,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.528+00:00",
+      "started_at": "2026-12-26T18:57:40.583+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V01"
@@ -3186,7 +3186,7 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.529+00:00",
+      "started_at": "2026-12-26T18:57:40.583+00:00",
       "duration_ms": 0.01,
       "inputs": {
         "attempt": 1,
@@ -3211,8 +3211,8 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.530+00:00",
-      "duration_ms": 0.01,
+      "started_at": "2026-12-26T18:57:40.599+00:00",
+      "duration_ms": 0.07,
       "inputs": {
         "attempt": 2,
         "channel": "dtmf",
@@ -3236,8 +3236,8 @@
       "node": "human_handoff",
       "step": "handoff",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.530+00:00",
-      "duration_ms": 0.0,
+      "started_at": "2026-12-26T18:57:40.602+00:00",
+      "duration_ms": 0.02,
       "inputs": {
         "outcome_status": "unconfirmed",
         "call_outcome": "wrong_key"
@@ -3260,8 +3260,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.549+00:00",
-      "duration_ms": 18.24,
+      "started_at": "2026-12-26T18:57:40.630+00:00",
+      "duration_ms": 22.86,
       "inputs": {
         "status": "unconfirmed",
         "call_outcome": "wrong_key"
@@ -3293,7 +3293,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V02",
-      "started_at": "2026-12-26T18:20:16.562+00:00",
+      "started_at": "2026-12-26T18:57:40.641+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V02"
@@ -3316,8 +3316,8 @@
       "node": "calling_agent",
       "step": "menu_no_answer",
       "visit_id": "V02",
-      "started_at": "2026-12-26T18:20:16.562+00:00",
-      "duration_ms": 0.01,
+      "started_at": "2026-12-26T18:57:40.650+00:00",
+      "duration_ms": 0.03,
       "inputs": {
         "attempt": 1,
         "input": "no_answer"
@@ -3338,8 +3338,8 @@
       "node": "calling_agent",
       "step": "menu_no_answer",
       "visit_id": "V02",
-      "started_at": "2026-12-26T18:20:16.563+00:00",
-      "duration_ms": 0.01,
+      "started_at": "2026-12-26T18:57:40.652+00:00",
+      "duration_ms": 0.02,
       "inputs": {
         "attempt": 2,
         "input": "no_answer"
@@ -3360,8 +3360,8 @@
       "node": "calling_agent",
       "step": "menu_no_answer",
       "visit_id": "V02",
-      "started_at": "2026-12-26T18:20:16.564+00:00",
-      "duration_ms": 0.01,
+      "started_at": "2026-12-26T18:57:40.657+00:00",
+      "duration_ms": 0.02,
       "inputs": {
         "attempt": 3,
         "input": "no_answer"
@@ -3382,8 +3382,8 @@
       "node": "human_handoff",
       "step": "handoff",
       "visit_id": "V02",
-      "started_at": "2026-12-26T18:20:16.564+00:00",
-      "duration_ms": 0.0,
+      "started_at": "2026-12-26T18:57:40.657+00:00",
+      "duration_ms": 0.02,
       "inputs": {
         "outcome_status": "unconfirmed",
         "call_outcome": "no_answer"
@@ -3406,8 +3406,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V02",
-      "started_at": "2026-12-26T18:20:16.584+00:00",
-      "duration_ms": 18.85,
+      "started_at": "2026-12-26T18:57:40.700+00:00",
+      "duration_ms": 33.68,
       "inputs": {
         "status": "unconfirmed",
         "call_outcome": "no_answer"
@@ -3439,7 +3439,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V03",
-      "started_at": "2026-12-26T18:20:16.605+00:00",
+      "started_at": "2026-12-26T18:57:40.712+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V03"
@@ -3462,7 +3462,7 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V03",
-      "started_at": "2026-12-26T18:20:16.606+00:00",
+      "started_at": "2026-12-26T18:57:40.712+00:00",
       "duration_ms": 0.01,
       "inputs": {
         "attempt": 1,
@@ -3487,8 +3487,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V03",
-      "started_at": "2026-12-26T18:20:16.612+00:00",
-      "duration_ms": 5.83,
+      "started_at": "2026-12-26T18:57:40.729+00:00",
+      "duration_ms": 6.91,
       "inputs": {
         "expected_field": "problem",
         "customer_text": "Actually, I will not be home."
@@ -3510,8 +3510,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V03",
-      "started_at": "2026-12-26T18:20:16.636+00:00",
-      "duration_ms": 21.67,
+      "started_at": "2026-12-26T18:57:40.761+00:00",
+      "duration_ms": 25.75,
       "inputs": {
         "status": "cancelled",
         "call_outcome": "cancelled_after_confirm"
@@ -3543,7 +3543,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V04",
-      "started_at": "2026-12-26T18:20:16.655+00:00",
+      "started_at": "2026-12-26T18:57:40.773+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V04"
@@ -3566,8 +3566,8 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V04",
-      "started_at": "2026-12-26T18:20:16.656+00:00",
-      "duration_ms": 0.04,
+      "started_at": "2026-12-26T18:57:40.773+00:00",
+      "duration_ms": 0.01,
       "inputs": {
         "attempt": 1,
         "channel": "dtmf",
@@ -3591,8 +3591,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V04",
-      "started_at": "2026-12-26T18:20:16.658+00:00",
-      "duration_ms": 1.83,
+      "started_at": "2026-12-26T18:57:40.785+00:00",
+      "duration_ms": 3.12,
       "inputs": {
         "expected_field": "problem",
         "customer_text": "The washing machine is not draining water."
@@ -3617,8 +3617,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V04",
-      "started_at": "2026-12-26T18:20:16.659+00:00",
-      "duration_ms": 1.14,
+      "started_at": "2026-12-26T18:57:40.787+00:00",
+      "duration_ms": 2.85,
       "inputs": {
         "expected_field": "landmark",
         "customer_text": "I'm near the bus depot in Andheri East."
@@ -3641,8 +3641,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V04",
-      "started_at": "2026-12-26T18:20:16.661+00:00",
-      "duration_ms": 1.49,
+      "started_at": "2026-12-26T18:57:40.787+00:00",
+      "duration_ms": 2.67,
       "inputs": {
         "expected_field": "slot",
         "customer_text": "Come sometime after lunch, maybe."
@@ -3666,8 +3666,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V04",
-      "started_at": "2026-12-26T18:20:16.663+00:00",
-      "duration_ms": 1.37,
+      "started_at": "2026-12-26T18:57:40.787+00:00",
+      "duration_ms": 2.61,
       "inputs": {
         "expected_field": "clarify",
         "customer_text": "I'm not sure, maybe either one."
@@ -3690,8 +3690,8 @@
       "node": "human_handoff",
       "step": "handoff",
       "visit_id": "V04",
-      "started_at": "2026-12-26T18:20:16.665+00:00",
-      "duration_ms": 0.02,
+      "started_at": "2026-12-26T18:57:40.787+00:00",
+      "duration_ms": 0.06,
       "inputs": {
         "outcome_status": "pending_human",
         "call_outcome": "unclear_details"
@@ -3714,8 +3714,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V04",
-      "started_at": "2026-12-26T18:20:16.689+00:00",
-      "duration_ms": 23.74,
+      "started_at": "2026-12-26T18:57:40.829+00:00",
+      "duration_ms": 27.01,
       "inputs": {
         "status": "pending_human",
         "call_outcome": "unclear_details"
@@ -3747,7 +3747,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V05",
-      "started_at": "2026-12-26T18:20:16.712+00:00",
+      "started_at": "2026-12-26T18:57:40.841+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V05"
@@ -3770,8 +3770,8 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V05",
-      "started_at": "2026-12-26T18:20:16.713+00:00",
-      "duration_ms": 0.01,
+      "started_at": "2026-12-26T18:57:40.841+00:00",
+      "duration_ms": 0.03,
       "inputs": {
         "attempt": 1,
         "channel": "dtmf",
@@ -3795,8 +3795,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V05",
-      "started_at": "2026-12-26T18:20:16.714+00:00",
-      "duration_ms": 0.68,
+      "started_at": "2026-12-26T18:57:40.852+00:00",
+      "duration_ms": 2.57,
       "inputs": {
         "expected_field": "problem",
         "customer_text": "The AC is not cooling properly."
@@ -3821,8 +3821,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V05",
-      "started_at": "2026-12-26T18:20:16.716+00:00",
-      "duration_ms": 1.57,
+      "started_at": "2026-12-26T18:57:40.857+00:00",
+      "duration_ms": 2.75,
       "inputs": {
         "expected_field": "landmark",
         "customer_text": "It's opposite the bus depot in Sector 12, Kharghar."
@@ -3845,8 +3845,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V05",
-      "started_at": "2026-12-26T18:20:16.718+00:00",
-      "duration_ms": 1.34,
+      "started_at": "2026-12-26T18:57:40.858+00:00",
+      "duration_ms": 1.3,
       "inputs": {
         "expected_field": "slot",
         "customer_text": "Tomorrow 9 to 11 in the morning."
@@ -3870,8 +3870,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V05",
-      "started_at": "2026-12-26T18:20:16.748+00:00",
-      "duration_ms": 0.86,
+      "started_at": "2026-12-26T18:57:40.885+00:00",
+      "duration_ms": 1.32,
       "inputs": {
         "expected_field": "slot_offer",
         "customer_text": "Okay, 2 to 4 PM works for me."
@@ -3896,8 +3896,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V05",
-      "started_at": "2026-12-26T18:20:16.775+00:00",
-      "duration_ms": 24.36,
+      "started_at": "2026-12-26T18:57:40.915+00:00",
+      "duration_ms": 25.04,
       "inputs": {
         "status": "rescheduled",
         "call_outcome": "rescheduled"
@@ -3929,7 +3929,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V06",
-      "started_at": "2026-12-26T18:20:16.793+00:00",
+      "started_at": "2026-12-26T18:57:40.931+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V06"
@@ -3952,7 +3952,7 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V06",
-      "started_at": "2026-12-26T18:20:16.794+00:00",
+      "started_at": "2026-12-26T18:57:40.932+00:00",
       "duration_ms": 0.01,
       "inputs": {
         "attempt": 1,
@@ -3977,8 +3977,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V06",
-      "started_at": "2026-12-26T18:20:16.795+00:00",
-      "duration_ms": 0.44,
+      "started_at": "2026-12-26T18:57:40.938+00:00",
+      "duration_ms": 2.88,
       "inputs": {
         "expected_field": "problem",
         "customer_text": "There is a burning smell coming from the microwave."
@@ -4004,8 +4004,8 @@
       "node": "human_handoff",
       "step": "handoff",
       "visit_id": "V06",
-      "started_at": "2026-12-26T18:20:16.796+00:00",
-      "duration_ms": 0.04,
+      "started_at": "2026-12-26T18:57:40.944+00:00",
+      "duration_ms": 0.05,
       "inputs": {
         "outcome_status": "urgent_escalated",
         "call_outcome": "urgent"
@@ -4028,8 +4028,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V06",
-      "started_at": "2026-12-26T18:20:16.824+00:00",
-      "duration_ms": 24.44,
+      "started_at": "2026-12-26T18:57:40.970+00:00",
+      "duration_ms": 22.84,
       "inputs": {
         "status": "urgent_escalated",
         "call_outcome": "urgent"
@@ -4061,7 +4061,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V07",
-      "started_at": "2026-12-26T18:20:16.838+00:00",
+      "started_at": "2026-12-26T18:57:40.981+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V07"
@@ -4084,8 +4084,8 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V07",
-      "started_at": "2026-12-26T18:20:16.839+00:00",
-      "duration_ms": 0.01,
+      "started_at": "2026-12-26T18:57:40.988+00:00",
+      "duration_ms": 0.02,
       "inputs": {
         "attempt": 1,
         "channel": "dtmf",
@@ -4109,8 +4109,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V07",
-      "started_at": "2026-12-26T18:20:16.840+00:00",
-      "duration_ms": 0.48,
+      "started_at": "2026-12-26T18:57:40.994+00:00",
+      "duration_ms": 2.47,
       "inputs": {
         "expected_field": "problem",
         "customer_text": "How much will the repair cost?"
@@ -4133,8 +4133,8 @@
       "node": "rag_agent",
       "step": "rag_answer",
       "visit_id": "V07",
-      "started_at": "2026-12-26T18:20:16.853+00:00",
-      "duration_ms": 12.19,
+      "started_at": "2026-12-26T18:57:41.025+00:00",
+      "duration_ms": 22.49,
       "inputs": {
         "question": "How much will the repair cost?"
       },
@@ -4175,8 +4175,8 @@
       "node": "human_handoff",
       "step": "handoff",
       "visit_id": "V07",
-      "started_at": "2026-12-26T18:20:16.855+00:00",
-      "duration_ms": 0.08,
+      "started_at": "2026-12-26T18:57:41.028+00:00",
+      "duration_ms": 0.1,
       "inputs": {
         "outcome_status": "pending_human",
         "call_outcome": "question_unanswered"
@@ -4199,8 +4199,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V07",
-      "started_at": "2026-12-26T18:20:16.880+00:00",
-      "duration_ms": 22.87,
+      "started_at": "2026-12-26T18:57:41.061+00:00",
+      "duration_ms": 22.55,
       "inputs": {
         "status": "pending_human",
         "call_outcome": "question_unanswered"
@@ -4232,7 +4232,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V08",
-      "started_at": "2026-12-26T18:20:16.894+00:00",
+      "started_at": "2026-12-26T18:57:41.075+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V08"
@@ -4255,8 +4255,8 @@
       "node": "calling_agent",
       "step": "menu_voice",
       "visit_id": "V08",
-      "started_at": "2026-12-26T18:20:16.895+00:00",
-      "duration_ms": 1.07,
+      "started_at": "2026-12-26T18:57:41.075+00:00",
+      "duration_ms": 4.4,
       "inputs": {
         "attempt": 1,
         "channel": "voice",
@@ -4270,7 +4270,7 @@
         "next_route": "finalize_visit",
         "human_handoff": false
       },
-      "prompt": "System: You are the calling agent for FixFlow HomeCare, a home appliance repair service. You call customers to confirm tomorrow's repair visit. The recorded menu says: 'Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.'\nClassify the customer's spoken reply into exactly one intent:\n- confirm: agrees to tomorrow's visit\n- cancel: wants to cancel\n- reschedule: wants a different time/day\n- do_not_call: asks not to be called again\n- question: asks a question (copy the exact question into 'question')\n- unknown: anything else\nThe customer may speak English, Hindi or Hinglish; understand all three. Set confidence between 0 and 1.\nHuman: Visit: V08 | Karan Mehta | tomorrow 2026-12-27 | slot 2:00–4:00 PM | appliance water_heater | issue leaking\nCustomer said (voice): Do not call me again.",
+      "prompt": "System: You are the calling agent for FixFlow HomeCare, a home appliance repair service. You call customers to confirm tomorrow's repair visit. The recorded menu says: 'Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.'\nClassify the customer's spoken reply into exactly one intent:\n- confirm: agrees to tomorrow's visit\n- cancel: wants to cancel\n- reschedule: wants a different time/day\n- do_not_call: asks not to be called again\n- question: asks a question (copy the exact question into 'question')\n- unknown: anything else\nThe customer may speak English, Hindi or Hinglish; understand all three. Set confidence between 0 and 1.\nHuman: Visit: V08 | Karan Mehta | tomorrow 2026-12-28 | slot 2:00–4:00 PM | appliance water_heater | issue leaking\nCustomer said (voice): Do not call me again.",
       "provider": "deterministic-mock",
       "status": "ok",
       "tags": [],
@@ -4280,8 +4280,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V08",
-      "started_at": "2026-12-26T18:20:16.916+00:00",
-      "duration_ms": 19.17,
+      "started_at": "2026-12-26T18:57:41.120+00:00",
+      "duration_ms": 25.31,
       "inputs": {
         "status": "do_not_call",
         "call_outcome": "do_not_call"
@@ -4313,7 +4313,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V09",
-      "started_at": "2026-12-26T18:20:16.930+00:00",
+      "started_at": "2026-12-26T18:57:41.146+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V09"
@@ -4336,8 +4336,8 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V09",
-      "started_at": "2026-12-26T18:20:16.931+00:00",
-      "duration_ms": 0.01,
+      "started_at": "2026-12-26T18:57:41.149+00:00",
+      "duration_ms": 0.04,
       "inputs": {
         "attempt": 1,
         "channel": "dtmf",
@@ -4361,8 +4361,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V09",
-      "started_at": "2026-12-26T18:20:16.932+00:00",
-      "duration_ms": 0.49,
+      "started_at": "2026-12-26T18:57:41.155+00:00",
+      "duration_ms": 4.06,
       "inputs": {
         "expected_field": "problem",
         "customer_text": "फ्रिज ठीक नहीं चल रहा है, अंधेरी ईस्ट स्टेशन के पास, सुबह 9 से 11"
@@ -4390,8 +4390,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V09",
-      "started_at": "2026-12-26T18:20:16.976+00:00",
-      "duration_ms": 25.27,
+      "started_at": "2026-12-26T18:57:41.206+00:00",
+      "duration_ms": 25.49,
       "inputs": {
         "status": "confirmed",
         "call_outcome": "confirmed"
@@ -4423,7 +4423,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V10",
-      "started_at": "2026-12-26T18:20:16.994+00:00",
+      "started_at": "2026-12-26T18:57:41.224+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V10"
@@ -4446,8 +4446,8 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V10",
-      "started_at": "2026-12-26T18:20:16.995+00:00",
-      "duration_ms": 0.01,
+      "started_at": "2026-12-26T18:57:41.226+00:00",
+      "duration_ms": 0.05,
       "inputs": {
         "attempt": 1,
         "channel": "dtmf",
@@ -4471,8 +4471,8 @@
       "node": "detail_agent",
       "step": "extract_turn",
       "visit_id": "V10",
-      "started_at": "2026-12-26T18:20:16.996+00:00",
-      "duration_ms": 0.71,
+      "started_at": "2026-12-26T18:57:41.228+00:00",
+      "duration_ms": 3.28,
       "inputs": {
         "expected_field": "problem",
         "customer_text": "My washing machine is not spinning properly, I live near the bus depot in Andheri West, and 9 to 11 tomorrow morning is fine."
@@ -4500,8 +4500,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V10",
-      "started_at": "2026-12-26T18:20:17.038+00:00",
-      "duration_ms": 25.69,
+      "started_at": "2026-12-26T18:57:41.277+00:00",
+      "duration_ms": 21.4,
       "inputs": {
         "status": "confirmed",
         "call_outcome": "confirmed"
@@ -4533,7 +4533,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "wrong_key",
@@ -4556,7 +4556,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V02",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "no_answer",
@@ -4579,7 +4579,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V03",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "cancelled_after_confirm",
@@ -4602,7 +4602,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V04",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "unclear_details",
@@ -4625,7 +4625,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V05",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "rescheduled",
@@ -4648,7 +4648,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V06",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "urgent",
@@ -4671,7 +4671,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V07",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "question_unanswered",
@@ -4694,7 +4694,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V08",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "do_not_call",
@@ -4717,7 +4717,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V09",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "confirmed",
@@ -4740,7 +4740,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V10",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "confirmed",
@@ -4763,7 +4763,7 @@
       "node": "decision_agent",
       "step": "waitlist_assign",
       "visit_id": "V11",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "waitlist_customer": "Farah Khan",
@@ -4784,7 +4784,7 @@
       "node": "decision_agent",
       "step": "waitlist_assign",
       "visit_id": "V12",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "waitlist_customer": "Rohit Verma",
@@ -4805,7 +4805,7 @@
       "node": "decision_agent",
       "step": "waitlist_assign",
       "visit_id": "V13",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "waitlist_customer": "Meera Joshi",
@@ -4826,7 +4826,7 @@
       "node": "decision_agent",
       "step": "waitlist_assign",
       "visit_id": "V14",
-      "started_at": "2026-12-26T18:20:17.104+00:00",
+      "started_at": "2026-12-26T18:57:41.340+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "waitlist_customer": "Abdul Rahman",
@@ -4847,8 +4847,8 @@
       "node": "decision_agent",
       "step": "schedule_built",
       "visit_id": null,
-      "started_at": "2026-12-26T18:20:17.104+00:00",
-      "duration_ms": 65.12,
+      "started_at": "2026-12-26T18:57:41.340+00:00",
+      "duration_ms": 60.93,
       "inputs": {
         "outcomes": 10,
         "waitlist_enabled": true

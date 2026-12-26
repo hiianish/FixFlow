@@ -1,9 +1,9 @@
 {
-  "id": "failed-call-C01-wrong-key-d03b9dcf",
+  "id": "failed-call-C01-wrong-key-cd26f0e2",
   "name": "failed-call-C01-wrong-key",
   "run_type": "chain",
-  "start_time": "2026-12-26T18:20:16.195+00:00",
-  "end_time": "2026-12-26T18:20:16.239+00:00",
+  "start_time": "2026-12-26T18:57:40.211+00:00",
+  "end_time": "2026-12-26T18:57:40.281+00:00",
   "tags": [
     "fixflow-voice-agent",
     "outcome:failed",
@@ -12,11 +12,11 @@
   ],
   "extra": {
     "metadata": {
-      "run_id": "failed-call-C01-wrong-key-d03b9dcf",
+      "run_id": "failed-call-C01-wrong-key-cd26f0e2",
       "run_name": "failed-call-C01-wrong-key",
       "provider": "mock",
-      "langsmith_cloud_tracing": false,
-      "started_at": "2026-12-26T18:20:16+00:00"
+      "langsmith_cloud_tracing": true,
+      "started_at": "2026-12-26T18:57:40+00:00"
     }
   },
   "inputs": {
@@ -73,7 +73,7 @@
           "node": "load_next_visit",
           "step": "load_visit",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.195+00:00",
+          "started_at": "2026-12-26T18:57:40.211+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "visit_id": "V01"
@@ -115,8 +115,8 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.196+00:00",
-          "duration_ms": 0.02,
+          "started_at": "2026-12-26T18:57:40.211+00:00",
+          "duration_ms": 0.05,
           "inputs": {
             "attempt": 1,
             "channel": "dtmf",
@@ -141,8 +141,8 @@
           "node": "calling_agent",
           "step": "menu_dtmf",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.197+00:00",
-          "duration_ms": 0.02,
+          "started_at": "2026-12-26T18:57:40.220+00:00",
+          "duration_ms": 0.03,
           "inputs": {
             "attempt": 2,
             "channel": "dtmf",
@@ -185,8 +185,8 @@
           "node": "human_handoff",
           "step": "handoff",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.198+00:00",
-          "duration_ms": 0.0,
+          "started_at": "2026-12-26T18:57:40.225+00:00",
+          "duration_ms": 0.02,
           "inputs": {
             "outcome_status": "unconfirmed",
             "call_outcome": "wrong_key"
@@ -228,8 +228,8 @@
           "node": "finalize_visit",
           "step": "persist_visit",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.216+00:00",
-          "duration_ms": 16.31,
+          "started_at": "2026-12-26T18:57:40.253+00:00",
+          "duration_ms": 24.29,
           "inputs": {
             "status": "unconfirmed",
             "call_outcome": "wrong_key"
@@ -289,7 +289,7 @@
           "node": "decision_agent",
           "step": "decision",
           "visit_id": "V01",
-          "started_at": "2026-12-26T18:20:16.236+00:00",
+          "started_at": "2026-12-26T18:57:40.279+00:00",
           "duration_ms": 0.0,
           "inputs": {
             "call_outcome": "wrong_key",
@@ -329,8 +329,8 @@
           "node": "decision_agent",
           "step": "schedule_built",
           "visit_id": null,
-          "started_at": "2026-12-26T18:20:16.236+00:00",
-          "duration_ms": 19.75,
+          "started_at": "2026-12-26T18:57:40.279+00:00",
+          "duration_ms": 23.81,
           "inputs": {
             "outcomes": 1,
             "waitlist_enabled": false
@@ -387,7 +387,7 @@
       "node": "load_next_visit",
       "step": "load_visit",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.195+00:00",
+      "started_at": "2026-12-26T18:57:40.211+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "visit_id": "V01"
@@ -410,8 +410,8 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.196+00:00",
-      "duration_ms": 0.02,
+      "started_at": "2026-12-26T18:57:40.211+00:00",
+      "duration_ms": 0.05,
       "inputs": {
         "attempt": 1,
         "channel": "dtmf",
@@ -435,8 +435,8 @@
       "node": "calling_agent",
       "step": "menu_dtmf",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.197+00:00",
-      "duration_ms": 0.02,
+      "started_at": "2026-12-26T18:57:40.220+00:00",
+      "duration_ms": 0.03,
       "inputs": {
         "attempt": 2,
         "channel": "dtmf",
@@ -460,8 +460,8 @@
       "node": "human_handoff",
       "step": "handoff",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.198+00:00",
-      "duration_ms": 0.0,
+      "started_at": "2026-12-26T18:57:40.225+00:00",
+      "duration_ms": 0.02,
       "inputs": {
         "outcome_status": "unconfirmed",
         "call_outcome": "wrong_key"
@@ -484,8 +484,8 @@
       "node": "finalize_visit",
       "step": "persist_visit",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.216+00:00",
-      "duration_ms": 16.31,
+      "started_at": "2026-12-26T18:57:40.253+00:00",
+      "duration_ms": 24.29,
       "inputs": {
         "status": "unconfirmed",
         "call_outcome": "wrong_key"
@@ -517,7 +517,7 @@
       "node": "decision_agent",
       "step": "decision",
       "visit_id": "V01",
-      "started_at": "2026-12-26T18:20:16.236+00:00",
+      "started_at": "2026-12-26T18:57:40.279+00:00",
       "duration_ms": 0.0,
       "inputs": {
         "call_outcome": "wrong_key",
@@ -540,8 +540,8 @@
       "node": "decision_agent",
       "step": "schedule_built",
       "visit_id": null,
-      "started_at": "2026-12-26T18:20:16.236+00:00",
-      "duration_ms": 19.75,
+      "started_at": "2026-12-26T18:57:40.279+00:00",
+      "duration_ms": 23.81,
       "inputs": {
         "outcomes": 1,
         "waitlist_enabled": false
