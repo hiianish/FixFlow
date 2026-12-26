@@ -86,6 +86,17 @@ Host ports are **5433** (PostgreSQL, database/user/password `fixflow`) and **270
 
 Helper scripts: `scripts/check_llm.py` (real-key check), `scripts/capture_traces.py` (send the successful, failed and batch runs to LangSmith), `scripts/generate_reports.py` (rebuild `docs/test_results.md` + `docs/sample_outputs/`), `scripts/make_diagrams.py` (diagram PNGs, needs `pip install -r requirements-docs.txt`), `scripts/build_finetuning_data.py` (JSONL).
 
+### Quick demo flow
+
+1. Show `docs/flow_diagram.png` — calling → detail/RAG → human hand-off → decision agent.
+2. `python -m fixflow.cli init-db` then `python -m fixflow.cli run --no-transcripts` — walk the outcomes from "Call scenarios".
+3. `python -m fixflow.cli schedule`, `human-cases`, `constraint` — final schedule, cases sent to a human, duplicate-slot protection.
+4. `python -m fixflow.cli ask "Do you charge a visiting fee?"` and `ask "How much will the repair cost?"` — grounded answer vs. refusal + hand-off.
+5. `python scripts/capture_traces.py` — send the three traces to LangSmith (see "LangSmith tracing").
+6. `python -m pytest -q` — 66 passed.
+
+With `LLM_PROVIDER=openai` in `.env`, `run` takes about a minute (15 real API calls, wording varies, outcomes the same); for the fast deterministic version run `$env:LLM_PROVIDER="mock"; $env:OPENAI_API_KEY=""` first.
+
 ---
 
 ## Call scenarios
@@ -266,7 +277,23 @@ python -m fixflow.cli run --no-transcripts --run-name live-openai-check
 
 **Tests always use mock mode** (`tests/conftest.py`) so `python -m pytest -q` passes even when `.env` contains a real key; set `FIXFLOW_TEST_PROVIDER=openai` to run them live. `scripts/capture_traces.py` and `scripts/generate_reports.py` also force mock so the generated docs/traces stay reproducible; `check_llm.py` and the CLI `run` command use the real key.
 
-**LangSmith tracing:** `Settings.configure_tracing()` sets `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT=fixflow-voice-agent` (and legacy `LANGCHAIN_*` names) before the graph runs, so LangGraph/LangChain upload every node and model call to LangSmith. `python scripts/capture_traces.py` runs the successful call (`successful-call-C10-confirmed`), the failed call (`failed-call-C01-wrong-key`) and a full batch (`batch-run`) from fresh databases in deterministic mock mode so the traces match `docs/test_results.md`. Every CLI run (`run`, `run-case`, `ask` when used from the graph) is traced too under its run name. Details and what to look for: [`docs/langsmith_traces.md`](docs/langsmith_traces.md).
+### LangSmith tracing
+
+`Settings.configure_tracing()` sets `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` (default `fixflow-voice-agent`) and the legacy `LANGCHAIN_*` variables before the graph runs, so LangGraph/LangChain upload every node run and model call. The run id and project are also written to Mongo `agent_runs`, and `call_responses.trace_id` / `decision_logs.trace_id` let any call or decision be matched to its trace. Each node also returns lightweight step events into `GraphState.trace_events`; the tests assert on those without calling LangSmith.
+
+```powershell
+python scripts/capture_traces.py
+```
+
+Starting from freshly seeded databases (mock LLM mode, so the outcomes match `docs/test_results.md`), it sends three runs to LangSmith:
+
+| Run name | Tags | What the trace shows |
+| --- | --- | --- |
+| `successful-call-C10-confirmed-xxxxxxxx` | `outcome:success`, `case:10`, `language:en` | Emily D'Souza presses 1, gives problem + landmark + slot in one English sentence → extraction JSON → visit confirmed with T3 09:00–11:00 → `keep_confirmed`. |
+| `failed-call-C01-wrong-key-xxxxxxxx` | `outcome:failed`, `case:1`, `handoff:unconfirmed_callback` | Ramesh Iyer presses 7 twice → re-prompt → callback promise → `human_handoff` → `hold_and_escalate` with a high-priority callback task. |
+| `batch-run-xxxxxxxx` | `batch` | All 10 customers, 4 wait-list promotions, 12/12 slots filled, 6 hand-offs; leaves the databases in the demo state. |
+
+Open https://smith.langchain.com → project `fixflow-voice-agent`, filter by run name or tag, and expand `calling_agent` / `detail_agent` / `rag_agent` child runs to see the rendered prompt and parsed output (`provider=langchain-openai` when the real model answered, fallback status + error otherwise). Use **Share** on a run to copy its link. Every CLI run is traced as well under its run name (`live-demo-check`, `case_05_full_slot`, `case_10_happy_english`, interactive runs under the scenario id). If a run does not appear, check `LANGSMITH_TRACING=true` and a non-empty `LANGSMITH_API_KEY` in `.env`; the CLI prints `LangSmith: run '<name>' sent to project '<project>'` when tracing is on.
 
 ---
 
@@ -352,9 +379,6 @@ Generated from a real run: [`docs/test_results.md`](docs/test_results.md), [`doc
     ├── flow_diagram.png
     ├── integration_design.png
     ├── test_results.md
-    ├── design_notes.md
-    ├── demo_script.md
-    ├── langsmith_traces.md
     └── sample_outputs/
 ```
 
@@ -368,8 +392,7 @@ Generated from a real run: [`docs/test_results.md`](docs/test_results.md), [`doc
 - **Human priorities.** `urgent` (safety), `high` (unconfirmed callback), `normal` (unclear details, unknown answer, DNC compliance).
 - **Simulation.** No real telephony/SMS is used; calls are simulated with scripted inputs or `--interactive` typing. All names/numbers are fictional.
 - **Dates.** The campaign date is always `date.today() + 1`; run `init-db` (or `demo`) on the day of the demo.
-
-More design notes: [`docs/design_notes.md`](docs/design_notes.md). Demo walkthrough script: [`docs/demo_script.md`](docs/demo_script.md).
+- **Tracing.** LangSmith is the only trace store (project `fixflow-voice-agent`); no trace files are written to the repo. Keep `LANGSMITH_API_KEY` in `.env` — it is git-ignored.
 
 ---
 
