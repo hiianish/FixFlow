@@ -220,13 +220,12 @@ def test_postgres_blocks_double_booking_a_technician_slot(batch, ctx):
     assert excinfo.value.diag.constraint_name == "uq_final_schedule_technician_slot"
     assert active == 12
 
-def test_local_trace_contains_all_agents_and_human_handoffs(batch):
-    assert batch.trace_path.exists()
-    trace = json.loads(Path(batch.trace_path).read_text(encoding="utf-8"))
-    assert trace["name"] == "pytest-batch"
-    nodes = {e["node"] for e in trace["events"]}
+def test_run_events_cover_all_agents_and_human_handoffs(batch):
+    events = batch.state["trace_events"]
+    nodes = {e["node"] for e in events}
     assert {"load_next_visit", "calling_agent", "detail_agent", "rag_agent", "human_handoff", "finalize_visit", "decision_agent"} <= nodes
-    assert len(trace["events"]) > 40
-    assert len(trace["child_runs"]) > 10
-    assert trace["outputs"]["counts"]["active_schedule_rows"] == 12
-    assert trace["extra"]["metadata"]["provider"] == "mock"
+    assert len(events) > 40
+    detail_providers = {e["provider"] for e in events if e["node"] == "detail_agent" and e["step"] == "extract_turn"}
+    assert detail_providers == {"deterministic-mock"}
+    assert any(e["node"] == "rag_agent" and e["outputs"]["grounded"] is False for e in events)
+    assert batch.decision["counts"]["active_schedule_rows"] == 12

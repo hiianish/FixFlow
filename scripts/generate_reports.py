@@ -177,7 +177,11 @@ def main() -> None:
         "visit_date": visit_date.isoformat(),
         "generated_at": result.state.get("finished_at"),
         "provider": ctx.settings.llm_provider,
-        "local_trace_path": str(Path(result.trace_path).relative_to(ROOT)).replace("\\", "/"),
+        "langsmith": {
+            "project": ctx.settings.langsmith_project,
+            "run_name": result.run_name,
+            "cloud_tracing": bool(ctx.settings.langsmith_tracing and ctx.settings.langsmith_api_key),
+        },
         "counts": result.decision.get("counts"),
         "postgres_rows": {t: ctx.store.count_rows(t) for t in ("customers", "visits", "technicians", "waiting_list",
                                                                "call_responses", "final_schedule", "human_tasks")},
@@ -195,7 +199,7 @@ def main() -> None:
     L.append("")
     L.append(f"Generated from a real end-to-end run against PostgreSQL 16 + MongoDB 7 (visit date **{visit_date.isoformat()}**).  ")
     L.append(f"Run id: `{run_id}` · LLM provider: `{ctx.settings.llm_provider}` (deterministic mock mode) · "
-             f"Local trace: [`{Path(result.trace_path).name}`](../artifacts/traces/batch-run.json)")
+             f"LangSmith: project `{ctx.settings.langsmith_project}`, run name `{result.run_name}`")
     L.append("")
     L.append("## Summary")
     L.append("")

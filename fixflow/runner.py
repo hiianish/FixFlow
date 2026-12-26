@@ -14,7 +14,6 @@ from .db.seed_data import seed_postgres
 from .domain import tomorrow, utcnow_iso
 from .graph import FixFlowWorkflow
 from .rag import RAGService
-from .tracing import build_trace_tree, save_trace
 
 def build_context(settings: Settings | None = None, *, configure_tracing: bool = True) -> AppContext:
     settings = settings or Settings.from_env()
@@ -51,7 +50,6 @@ def reset_database(ctx: AppContext) -> None:
 class RunResult:
     run_id: str
     run_name: str
-    trace_path: Any
     state: dict[str, Any]
 
     @property
@@ -101,44 +99,6 @@ def run_workflow(
     }
     final_state = workflow.app.invoke(initial_state, config=config)
     decision = final_state.get("decision_summary") or {}
-    reasons = {d["visit_id"]: d for d in decision.get("decisions", []) if d.get("visit_id")}
-
-    trace = build_trace_tree(
-        run_id=run_id,
-        run_name=run_name,
-        inputs={
-            "visit_ids": list(visit_ids),
-            "interactive": bool(interactive),
-            "allocate_waitlist": bool(allocate_waitlist),
-            "scripts": {
-                k: {"call_inputs": v.get("call_inputs", []), "detail_inputs": v.get("detail_inputs", [])}
-                for k, v in scripts.items()
-            },
-        },
-        outputs={
-            "counts": decision.get("counts"),
-            "outcomes": [
-                {
-                    "visit_id": o["visit_id"],
-                    "status": o["status"],
-                    "call_outcome": o["call_outcome"],
-                    "human_handoff": bool(o.get("handoff")),
-                    "reason": (reasons.get(o["visit_id"]) or {}).get("reason"),
-                }
-                for o in final_state.get("outcomes", [])
-            ],
-        },
-        events=final_state.get("trace_events", []),
-        tags=["fixflow-voice-agent"] + tags,
-        metadata={
-            "run_id": run_id,
-            "run_name": run_name,
-            "provider": ctx.settings.llm_provider,
-            "langsmith_cloud_tracing": bool(ctx.settings.langsmith_tracing and ctx.settings.langsmith_api_key),
-            "started_at": started_at,
-        },
-    )
-    trace_path = save_trace(trace, ctx.settings.traces_dir)
 
     ctx.mongo.save_agent_run(
         {
@@ -150,7 +110,8 @@ def run_workflow(
             "interactive": bool(interactive),
             "allocate_waitlist": bool(allocate_waitlist),
             "tags": tags,
-            "local_trace_path": str(trace_path),
+            "langsmith_project": ctx.settings.langsmith_project,
+            "langsmith_tracing": bool(ctx.settings.langsmith_tracing and ctx.settings.langsmith_api_key),
             "provider": ctx.settings.llm_provider,
             "outcomes": [
                 {
@@ -166,7 +127,7 @@ def run_workflow(
             "trace_event_count": len(final_state.get("trace_events", [])),
         }
     )
-    return RunResult(run_id=run_id, run_name=run_name, trace_path=trace_path, state=final_state)
+    return RunResult(run_id=run_id, run_name=run_name, state=final_state)
 
 def run_batch(
     ctx: AppContext,

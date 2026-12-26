@@ -7,3 +7,5 @@ venv/
 *.egg-info/
 .DS_Store
 .deepeval/
+artifacts/
+exports/

@@ -14,7 +14,7 @@ Built with **LangGraph** (state graph, conditional routing, human hand-off), **L
 - **RAG answers with refusal** — answers from a short FAQ + price list; when the answer is not there it says so and passes the question to a human. Exact repair cost is never guessed.
 - **Scheduling engine** — releases cancelled / DNC slots, assigns accepted reschedules (same technician first), fills freed and open slots from the waiting list by priority + slot preference, flags at-risk visits, and writes a one-line reason for every decision.
 - **PostgreSQL + MongoDB** — transactional state and a partial unique index that makes double-booking a technician slot impossible; transcripts, extracted JSON and decision logs stored as documents.
-- **Tracing** — every run writes a LangSmith-style run tree locally and uploads to LangSmith when `LANGSMITH_TRACING=true`.
+- **Tracing** - LangSmith traces every run (graph nodes, prompts, structured outputs, model calls, human hand-offs) when `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` are set: project `fixflow-voice-agent`, run names `successful-call-C10-confirmed`, `failed-call-C01-wrong-key`, `batch-run`.
 - **Two LLM modes** — deterministic mock mode for reproducible tests/demos and real OpenAI mode with automatic rule-based fallback.
 
 ---
@@ -84,7 +84,7 @@ Host ports are **5433** (PostgreSQL, database/user/password `fixflow`) and **270
 | `python -m fixflow.cli constraint` | Show PostgreSQL blocking a duplicate technician-slot booking |
 | `python -m fixflow.cli demo` | Full end-to-end demo |
 
-Helper scripts: `scripts/check_llm.py` (real-key check), `scripts/capture_traces.py` (local traces + optional LangSmith upload), `scripts/generate_reports.py` (rebuild `docs/test_results.md` + `docs/sample_outputs/`), `scripts/make_diagrams.py` (diagram PNGs, needs `pip install -r requirements-docs.txt`), `scripts/build_finetuning_data.py` (JSONL).
+Helper scripts: `scripts/check_llm.py` (real-key check), `scripts/capture_traces.py` (send the successful, failed and batch runs to LangSmith), `scripts/generate_reports.py` (rebuild `docs/test_results.md` + `docs/sample_outputs/`), `scripts/make_diagrams.py` (diagram PNGs, needs `pip install -r requirements-docs.txt`), `scripts/build_finetuning_data.py` (JSONL).
 
 ---
 
@@ -266,7 +266,7 @@ python -m fixflow.cli run --no-transcripts --run-name live-openai-check
 
 **Tests always use mock mode** (`tests/conftest.py`) so `python -m pytest -q` passes even when `.env` contains a real key; set `FIXFLOW_TEST_PROVIDER=openai` to run them live. `scripts/capture_traces.py` and `scripts/generate_reports.py` also force mock so the generated docs/traces stay reproducible; `check_llm.py` and the CLI `run` command use the real key.
 
-**LangSmith tracing:** `Settings.configure_tracing()` sets `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT=fixflow-voice-agent` (and legacy `LANGCHAIN_*` names) before the graph runs. Every run also writes a local run tree to `artifacts/traces/<run_name>.json`. `python scripts/capture_traces.py` produces the successful trace (`successful-call-C10-confirmed`), the failed trace (`failed-call-C01-wrong-key`) and a batch run (`batch-run`); with a LangSmith key in `.env`, the same runs are uploaded automatically. Details: [`docs/langsmith_traces.md`](docs/langsmith_traces.md).
+**LangSmith tracing:** `Settings.configure_tracing()` sets `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT=fixflow-voice-agent` (and legacy `LANGCHAIN_*` names) before the graph runs, so LangGraph/LangChain upload every node and model call to LangSmith. `python scripts/capture_traces.py` runs the successful call (`successful-call-C10-confirmed`), the failed call (`failed-call-C01-wrong-key`) and a full batch (`batch-run`) from fresh databases in deterministic mock mode so the traces match `docs/test_results.md`. Every CLI run (`run`, `run-case`, `ask` when used from the graph) is traced too under its run name. Details and what to look for: [`docs/langsmith_traces.md`](docs/langsmith_traces.md).
 
 ---
 
@@ -295,7 +295,7 @@ python -m pytest -q
 | --- | --- |
 | `tests/test_nlu.py` (37) | Slot parsing (English / Hindi / Hinglish exact + vague), language detection, scenario extraction, voice intent, landmark extraction |
 | `tests/test_rag.py` (7) | FAQ grounded answers, price-list answer, repair-cost refusal, out-of-scope refusal, LangChain retriever usage |
-| `tests/test_graph_e2e.py` (20) | Full batch against PostgreSQL + MongoDB: all 10 scenario outcomes, 26 call responses, 12 unique filled slots, cancelled history, wait-list order, human tasks, Mongo queries, DNC flag, `UniqueViolation` on duplicate slot, trace contents |
+| `tests/test_graph_e2e.py` (20) | Full batch against PostgreSQL + MongoDB: all 10 scenario outcomes, 26 call responses, 12 unique filled slots, cancelled history, wait-list order, human tasks, Mongo queries, DNC flag, `UniqueViolation` on duplicate slot, per-step run events |
 | `tests/test_finetuning.py` (2) | JSONL has 10 valid examples covering all languages and intents |
 
 Generated from a real run: [`docs/test_results.md`](docs/test_results.md), [`docs/sample_outputs/`](docs/sample_outputs).
@@ -348,7 +348,6 @@ Generated from a real run: [`docs/test_results.md`](docs/test_results.md), [`doc
 │   ├── make_diagrams.py
 │   └── build_finetuning_data.py
 ├── tests/
-├── artifacts/traces/
 └── docs/
     ├── flow_diagram.png
     ├── integration_design.png

@@ -94,7 +94,11 @@ def print_run(ctx, result: RunResult, *, show_transcripts: bool = True) -> None:
 
     counts = decision.get("counts", {})
     print("\nCOUNTS:", json.dumps(counts, ensure_ascii=False))
-    print(f"LOCAL TRACE: {result.trace_path}")
+    langsmith_on = bool(ctx.settings.langsmith_tracing and ctx.settings.langsmith_api_key)
+    if langsmith_on:
+        print(f"LangSmith: run '{result.run_name}' sent to project '{ctx.settings.langsmith_project}'")
+    else:
+        print("LangSmith: OFF (set LANGSMITH_TRACING=true and LANGSMITH_API_KEY in .env to record traces)")
     print(f"MONGO: call_transcripts={ctx.mongo.count('call_transcripts', {'run_id': result.run_id})}, "
           f"extracted_details={ctx.mongo.count('extracted_details', {'run_id': result.run_id})}, "
           f"decision_logs={ctx.mongo.count('decision_logs', {'run_id': result.run_id})}")

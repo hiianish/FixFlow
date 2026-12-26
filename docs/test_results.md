@@ -1,7 +1,7 @@
 # Test Results — FixFlow Voice AI Agent
 
-Generated from a real end-to-end run against PostgreSQL 16 + MongoDB 7 (visit date **2026-12-27**).  
-Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) · Local trace: [`batch-run.json`](../artifacts/traces/batch-run.json)
+Generated from a real end-to-end run against PostgreSQL 16 + MongoDB 7 (visit date **2026-12-28**).  
+Run id: `batch-run-4e26fcdd` · LLM provider: `mock` (deterministic mock mode) · LangSmith: project `fixflow-voice-agent`, run name `batch-run`
 
 ## Summary
 
@@ -15,7 +15,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 | Waiting-list customers left unplaced | 0 |
 | PostgreSQL tables in use | customers, visits, technicians, waiting_list, call_responses, final_schedule, human_tasks |
 | MongoDB collections in use | call_transcripts, extracted_details, decision_logs, agent_runs |
-| Automated test suite | PASS — 66 passed in 2.89s |
+| Automated test suite | PASS — 66 passed in 3.57s |
 
 ## Scenario results — 8 edge cases + 2 happy paths
 
@@ -40,7 +40,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 
 **Transcript**
 
-> **AGENT:** Hello Ramesh, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Ramesh, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 7
 >
@@ -65,7 +65,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 
 **Transcript**
 
-> **AGENT:** Hello Sunita, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Sunita, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > *(No answer on attempt 1 of 3)*
 >
@@ -93,7 +93,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 
 **Transcript**
 
-> **AGENT:** Hello Aarti, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 2:00–4:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Aarti, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 2:00–4:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -143,7 +143,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 
 **Transcript**
 
-> **AGENT:** Hello Vikram, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 4:00–6:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Vikram, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 4:00–6:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -206,7 +206,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 
 **Transcript**
 
-> **AGENT:** Hello Neha, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 4:00–6:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Neha, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 4:00–6:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 3
 >
@@ -267,7 +267,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 
 **Transcript**
 
-> **AGENT:** Hello Imran, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Imran, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -318,7 +318,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 
 **Transcript**
 
-> **AGENT:** Hello Priya, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Priya, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -372,7 +372,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 
 **Transcript**
 
-> **AGENT:** Hello Karan, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 2:00–4:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Karan, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 2:00–4:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (speech):** Do not call me again.
 >
@@ -392,7 +392,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 
 **Transcript**
 
-> **AGENT:** Hello Sanjay, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Sanjay, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -438,7 +438,7 @@ Run id: `batch-run-05044af5` · LLM provider: `mock` (deterministic mock mode) �
 
 **Transcript**
 
-> **AGENT:** Hello Emily, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Emily, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -585,7 +585,7 @@ Result: **6 documents** — `V06` (urgent), `V01` (high), `V02` (high), `V04` (n
 
 ## Call responses saved (including no answer and wrong key)
 
-All **26** rows for run `batch-run-05044af5` are in [`sample_outputs/call_responses.csv`](sample_outputs/call_responses.csv). Examples:
+All **26** rows for run `batch-run-4e26fcdd` are in [`sample_outputs/call_responses.csv`](sample_outputs/call_responses.csv). Examples:
 
 | Visit | Attempt | Phase | Channel | Key | Outcome | Customer text | Agent reply |
 | --- | --- | --- | --- | --- | --- | --- | --- |

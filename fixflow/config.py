@@ -29,7 +29,6 @@ class Settings:
     langsmith_endpoint: str | None = None
 
     data_dir: Path = field(default_factory=lambda: PROJECT_ROOT / "data")
-    artifacts_dir: Path = field(default_factory=lambda: PROJECT_ROOT / "artifacts")
 
     @property
     def faq_path(self) -> Path:
@@ -38,10 +37,6 @@ class Settings:
     @property
     def scenarios_path(self) -> Path:
         return self.data_dir / "scenarios.json"
-
-    @property
-    def traces_dir(self) -> Path:
-        return self.artifacts_dir / "traces"
 
     @property
     def use_real_llm(self) -> bool:

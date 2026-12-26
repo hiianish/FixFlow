@@ -23,7 +23,7 @@ The deterministic demo works in mock mode without any API key. To show live Open
 | 1:25–1:50 | Scroll to "FINAL SCHEDULE BY TECHNICIAN", "WAITING LIST → SCHEDULE", "HUMAN TASK QUEUE" | "All 12 technician slots are filled: cancellations freed slots and Farah, Rohit, Meera and Abdul from the waiting list were promoted by priority and slot preference. Six cases are in the human queue with a one-line reason each." |
 | 1:50–2:15 | `python -m fixflow.cli schedule`, `python -m fixflow.cli human-cases`, `python -m fixflow.cli constraint` | "This is the SQL query listing tomorrow's schedule by technician. This MongoDB query returns only cases sent to a human. And PostgreSQL blocks a duplicate booking of T1 at 9–11 with `uq_final_schedule_technician_slot`." |
 | 2:15–2:35 | `python -m fixflow.cli ask "Do you charge a visiting fee?"` then `ask "How much will the repair cost?"` | "RAG answers from the FAQ — a ₹299 visiting fee. When the answer isn't in the knowledge base, it says so and hands off instead of guessing." |
-| 2:35–2:50 | LangSmith project `fixflow-voice-agent`: open `successful-call-C10-confirmed` and `failed-call-C01-wrong-key` (or the JSON files in `artifacts/traces/` if offline) | "LangSmith traces every node. The successful trace shows the call confirmed with complete structured details. The failed trace shows the wrong-key path: re-prompt, callback, human hand-off." |
+| 2:35–2:50 | LangSmith project `fixflow-voice-agent`: open `successful-call-C10-confirmed` and `failed-call-C01-wrong-key` (run `python scripts/capture_traces.py` first if needed) | "LangSmith traces every node. The successful trace shows the call confirmed with complete structured details. The failed trace shows the wrong-key path: re-prompt, callback, human hand-off." |
 | 2:50–3:00 | `python -m pytest -q` → 66 passed; show `docs/test_results.md` | "66 automated tests cover NLU, RAG, database constraints and every scenario end to end. Results and design docs are in the repo." |
 
 ## Optional 40-second interactive add-on
@@ -40,5 +40,5 @@ python -m fixflow.cli run-case 10 --interactive
 - [ ] All 8 edge-case scenarios (the decision list at 0:40–1:25 is enough)
 - [ ] Final schedule and at least one SQL / MongoDB query output
 - [ ] Duplicate-slot constraint failing
-- [ ] Both traces (successful + failed) on LangSmith or locally
+- [ ] Both traces (successful + failed) open in LangSmith
 - [ ] One sentence on PostgreSQL vs MongoDB

@@ -232,8 +232,8 @@ PAGE_NOTES = [
     ("Database tables", [
         "PostgreSQL (operational, transactional): customers, visits, technicians, waiting_list, call_responses, final_schedule, human_tasks. "
         "final_schedule is protected by UNIQUE (technician_id, visit_date, slot) WHERE status <> 'cancelled' and UNIQUE (visit_id) WHERE status <> 'cancelled'.",
-        "MongoDB (documents, audit, language data): call_transcripts {turns, final_outcome, rag_queries}, extracted_details {extracted JSON, per-turn analyses}, decision_logs {action, slot, human_handoff, reason}, agent_runs {trace_id, counts, local trace}.",
-        "Trace id: LangSmith run_id is stored on call_responses.trace_id and decision_logs.trace_id so any call can be replayed in LangSmith / the JSON transcript.",
+        "MongoDB (documents, audit, language data): call_transcripts {turns, final_outcome, rag_queries}, extracted_details {extracted JSON, per-turn analyses}, decision_logs {action, slot, human_handoff, reason}, agent_runs {run_id, counts, outcomes}.",
+        "Trace id: the run id and LangSmith project are stored on agent_runs, call_responses.trace_id and decision_logs.trace_id so any call or decision can be matched to its LangSmith trace.",
     ]),
     ("Failure handling", [
         "No answer / busy / failed → 3 attempts with backoff → visit unconfirmed, slot held, high-priority human callback; wrong key → 2 tries → callback.",
@@ -305,7 +305,7 @@ def make_one_pager() -> None:
     footer = (
         "Design choices: PostgreSQL owns anything that must be correct under concurrency (slots, constraints, transactions); "
         "MongoDB owns append-only, schema-flexible evidence (transcripts, extracted JSON, decision logs). "
-        "Demo traces: LangSmith project 'fixflow-voice-agent' (run names successful-call-C10-confirmed and failed-call-C01-wrong-key); local copies in artifacts/traces/."
+        "Traces: LangSmith project 'fixflow-voice-agent' (run names successful-call-C10-confirmed, failed-call-C01-wrong-key and batch-run)."
     )
     fy = 0.022
     for ln in wrap(footer, width=196):

@@ -88,7 +88,7 @@ Verified with `gpt-4o-mini`: `python scripts/check_llm.py` reported `provider=la
 
 ## Tracing
 
-`Settings.configure_tracing()` sets `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` and the legacy `LANGCHAIN_*` variables before the graph runs. LangGraph/LangChain then upload node runs and model calls. Every run also writes a local run tree to `artifacts/traces/<run_name>.json` so traces exist without a key. `scripts/capture_traces.py` produces `successful-call-C10-confirmed`, `failed-call-C01-wrong-key` and `batch-run`.
+`Settings.configure_tracing()` sets `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` and the legacy `LANGCHAIN_*` variables before the graph runs. LangGraph/LangChain then upload every node run and model call to LangSmith (project `fixflow-voice-agent`). `scripts/capture_traces.py` runs `successful-call-C10-confirmed`, `failed-call-C01-wrong-key` and `batch-run` from fresh databases in deterministic mock mode so their traces match `docs/test_results.md`. Every CLI run is traced as well under its run name. Each node also appends lightweight step events to `GraphState.trace_events`; the tests assert on those events without calling LangSmith.
 
 ## Scenario results
 
@@ -114,5 +114,5 @@ Full transcripts and database evidence: `docs/test_results.md`.
 - Mock mode uses pattern rules; unrecognised phrasings safely fall through to clarification or human hand-off instead of guessing.
 - The decision agent does not optimise travel time or skills beyond keeping the same technician first; it treats all active technicians as interchangeable per slot.
 - Calling is simulated (scripted inputs or `--interactive` typing). Real telephony (Twilio/Exotel) would plug in via the APIs/webhooks shown in `docs/integration_design.png`.
-- Traces are written locally; cloud upload needs a LangSmith API key.
+- Traces live in LangSmith; a `LANGSMITH_API_KEY` and `LANGSMITH_TRACING=true` are required to upload them.
 - Possible next steps: route technicians by skill/area, add a real telephony adapter, swap TF-IDF for embedding retrieval, and learn reply phrasing from the JSONL samples.

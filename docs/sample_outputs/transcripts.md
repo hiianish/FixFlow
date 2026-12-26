@@ -1,10 +1,10 @@
-# Call transcripts and decisions — run batch-run-05044af5
+# Call transcripts and decisions — run batch-run-4e26fcdd
 
 ## Case 1 — Presses 7 (invalid key)  (V01, Ramesh Iyer)
 
 **Outcome:** `unconfirmed` / `wrong_key` — **Decision:** `hold_and_escalate` — Invalid menu response on 2 attempts (customer pressed 7 both times) — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 9:00–11:00 AM is held until 8:00 PM.
 
-> **AGENT:** Hello Ramesh, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Ramesh, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 7
 >
@@ -18,7 +18,7 @@
 
 **Outcome:** `unconfirmed` / `no_answer` — **Decision:** `hold_and_escalate` — No answer on 3 call attempts — visit is unconfirmed; human to call back before 8:00 PM. Slot T1 11:00 AM–1:00 PM is held until 8:00 PM.
 
-> **AGENT:** Hello Sunita, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Sunita, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > *(No answer on attempt 1 of 3)*
 >
@@ -34,7 +34,7 @@
 
 **Outcome:** `cancelled` / `cancelled_after_confirm` — **Decision:** `release_slot` — Customer pressed 1 to confirm and then said they will not be home — visit cancelled after confirmation; slot T1 2:00–4:00 PM released to the waiting list.
 
-> **AGENT:** Hello Aarti, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 2:00–4:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Aarti, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 2:00–4:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -50,7 +50,7 @@
 
 **Outcome:** `pending_human` / `unclear_details` — **Decision:** `escalate_human` — Preferred time "Come sometime after lunch, maybe" is still unclear after one clarification (customer said "I'm not sure, maybe either one.") — human to confirm 2:00–4:00 PM or 4:00–6:00 PM; original slot T1 4:00–6:00 PM is held.
 
-> **AGENT:** Hello Vikram, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 4:00–6:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Vikram, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 4:00–6:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -78,7 +78,7 @@
 
 **Outcome:** `rescheduled` / `rescheduled` — **Decision:** `reschedule` — Requested 9:00–11:00 AM was full (3/3 technicians booked); customer accepted alternate 2:00–4:00 PM — moved from 4:00–6:00 PM to 2:00–4:00 PM with T2 (same technician); slot T2 4:00–6:00 PM released.
 
-> **AGENT:** Hello Neha, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 4:00–6:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Neha, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 4:00–6:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 3
 >
@@ -106,7 +106,7 @@
 
 **Outcome:** `urgent_escalated` / `urgent` — **Decision:** `escalate_human` — Burning smell reported — possible fire or electric-shock hazard; safety instructions given and the case was escalated to a human immediately; technician flagged URGENT for 11:00 AM–1:00 PM.
 
-> **AGENT:** Hello Imran, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Imran, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -124,7 +124,7 @@
 
 **Outcome:** `pending_human` / `question_unanswered` — **Decision:** `escalate_human` — Question "How much will the repair cost?" is not answered by the FAQ or price list — passed to a human for a callback; slot T3 11:00 AM–1:00 PM is held.
 
-> **AGENT:** Hello Priya, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Priya, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 11:00 AM–1:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -142,7 +142,7 @@
 
 **Outcome:** `do_not_call` / `do_not_call` — **Decision:** `cancel_and_dnc` — Customer said "Do not call me again" — added to the do-not-call list, tomorrow's visit cancelled and slot T2 2:00–4:00 PM released to the waiting list; compliance review queued.
 
-> **AGENT:** Hello Karan, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 2:00–4:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Karan, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 2:00–4:00 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (speech):** Do not call me again.
 >
@@ -152,7 +152,7 @@
 
 **Outcome:** `confirmed` / `confirmed` — **Decision:** `keep_confirmed` — Confirmed with complete details in Hindi — visit kept with T2 in 9:00–11:00 AM.
 
-> **AGENT:** Hello Sanjay, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Sanjay, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
@@ -168,7 +168,7 @@
 
 **Outcome:** `confirmed` / `confirmed` — **Decision:** `keep_confirmed` — Confirmed with complete details in English — visit kept with T3 in 9:00–11:00 AM.
 
-> **AGENT:** Hello Emily, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-27), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+> **AGENT:** Hello Emily, this is Meera from FixFlow HomeCare. I'm calling to confirm your appliance repair visit booked for tomorrow (2026-12-28), between 9:00–11:00 AM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
 >
 > **CUSTOMER (keypad):** [keypad] 1
 >
