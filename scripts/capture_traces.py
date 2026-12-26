@@ -67,7 +67,7 @@ def main() -> None:
 
     if tracing_on:
         print(f"\nLangSmith tracing is ON -> runs were sent to project '{project}'.")
-        print("Open https://smith.langchain.com, choose the project and look for the run names above (each has an 8-char suffix).")
+        print("Open https://smith.langchain.com, choose the project and open the latest run for each name above (filter by tag to tell repeats apart).")
     else:
         print("\nLangSmith tracing is OFF (LANGSMITH_TRACING / LANGSMITH_API_KEY not set in .env).")
         print("The runs above executed locally but nothing was uploaded; enable tracing in .env and run this script again.")

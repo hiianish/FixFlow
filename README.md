@@ -289,11 +289,11 @@ Starting from freshly seeded databases (mock LLM mode, so the outcomes match `do
 
 | Run name | Tags | What the trace shows |
 | --- | --- | --- |
-| `successful-call-C10-confirmed-xxxxxxxx` | `outcome:success`, `case:10`, `language:en` | Emily D'Souza presses 1, gives problem + landmark + slot in one English sentence → extraction JSON → visit confirmed with T3 09:00–11:00 → `keep_confirmed`. |
-| `failed-call-C01-wrong-key-xxxxxxxx` | `outcome:failed`, `case:1`, `handoff:unconfirmed_callback` | Ramesh Iyer presses 7 twice → re-prompt → callback promise → `human_handoff` → `hold_and_escalate` with a high-priority callback task. |
-| `batch-run-xxxxxxxx` | `batch` | All 10 customers, 4 wait-list promotions, 12/12 slots filled, 6 hand-offs; leaves the databases in the demo state. |
+| `successful-call-C10-confirmed` | `outcome:success`, `case:10`, `language:en` | Emily D'Souza presses 1, gives problem + landmark + slot in one English sentence → extraction JSON → visit confirmed with T3 09:00–11:00 → `keep_confirmed`. |
+| `failed-call-C01-wrong-key` | `outcome:failed`, `case:1`, `handoff:unconfirmed_callback` | Ramesh Iyer presses 7 twice → re-prompt → callback promise → `human_handoff` → `hold_and_escalate` with a high-priority callback task. |
+| `batch-run` | `batch` | All 10 customers, 4 wait-list promotions, 12/12 slots filled, 6 hand-offs; leaves the databases in the demo state. |
 
-Open https://smith.langchain.com → project `fixflow-voice-agent`, filter by run name or tag, and expand `calling_agent` / `detail_agent` / `rag_agent` child runs to see the rendered prompt and parsed output (`provider=langchain-openai` when the real model answered, fallback status + error otherwise). Use **Share** on a run to copy its link. Every CLI run is traced as well under its run name (`live-demo-check`, `case_05_full_slot`, `case_10_happy_english`, interactive runs under the scenario id). If a run does not appear, check `LANGSMITH_TRACING=true` and a non-empty `LANGSMITH_API_KEY` in `.env`; the CLI prints `LangSmith: run '<name>' sent to project '<project>'` when tracing is on.
+Run names are reused on every capture — pick the latest run for each name (or filter by tag / `case:10` / `case:1`). Open https://smith.langchain.com → project `fixflow-voice-agent`, filter by run name or tag, and expand `calling_agent` / `detail_agent` / `rag_agent` child runs to see the rendered prompt and parsed output (`provider=langchain-openai` when the real model answered, fallback status + error otherwise). Use **Share** on a run to copy its link. Every CLI run is traced as well under its run name (`live-demo-check`, `case_05_full_slot`, `case_10_happy_english`, interactive runs under the scenario id). If a run does not appear, check `LANGSMITH_TRACING=true` and a non-empty `LANGSMITH_API_KEY` in `.env`; the CLI prints `LangSmith: run '<name>' sent to project '<project>'` when tracing is on.
 
 ---
 

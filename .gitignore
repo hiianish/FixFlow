@@ -9,3 +9,4 @@ venv/
 .deepeval/
 artifacts/
 exports/
+email_attachments/
